@@ -1,4 +1,10 @@
-                      
+
+
+"""Report of the items that have no Russian name yet: the name is missing or identical to the English one.
+Writes one line per item (shortname, TAB, English name) to missing/ru.txt, or prints it with --out -.
+
+Usage: python .pipeline/find_untranslated.py [--category <name>] [--out <file>]
+"""
 
 from __future__ import annotations
 
@@ -14,13 +20,14 @@ DEFAULT_OUT = SCRIPT_DIR / "missing" / "ru.txt"
 
 
 def main() -> int:
+    """Reads items.json, collects the untranslated items and prints counts per category. Returns 1 when items.json is missing."""
     parser = argparse.ArgumentParser(description="List items without a Russian translation")
     parser.add_argument("--repo-dir", type=Path, default=DEFAULT_REPO_DIR)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output file for the list ('-' — console only)")
     parser.add_argument("--category", default=None, help="filter by repository category (ammo, tools, ...)")
     args = parser.parse_args()
 
-                                                                        
+    # The Windows console is not UTF-8 by default and item names contain non-Latin letters.
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")

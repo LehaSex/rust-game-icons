@@ -1,4 +1,16 @@
 
+"""Copies the pipeline result into the data repository checkout, commits it and publishes it.
+
+Copied: the JSON data files (KERNEL_FILES), the new icons of out/icons into large/, small/ and webp/. manifest.json
+(the version stamp) is committed from the checkout itself, never copied: out/manifest.json belongs to the Kaggle kernel.
+
+Publish modes: `pr` (default, a pull request for review), `merge` (pull request with auto-merge, the PR stays as an
+audit trail) and `push` (straight to main). The branch is named ci/update-<KERNEL_VERSION>.
+Needs GH_PAT or GITHUB_TOKEN and DATA_REPO (owner/name); without them nothing is published.
+
+Usage: python .pipeline/scripts/open_pr.py [--repo data] [--out out] [--mode pr|merge|push]
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -22,6 +34,7 @@ COMMIT_FILES = KERNEL_FILES + ["manifest.json"]
 
 
 def run(args: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
+    """Runs a command in cwd, prints its first two words and ends the script with git's error when check is set and it fails."""
     proc = subprocess.run(args, cwd=cwd, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
     print("$", " ".join(args[:2]), "…")
@@ -31,6 +44,7 @@ def run(args: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedP
 
 
 def copy_delta(out: Path, repo: Path) -> list[Path]:
+    """Copies the icon files of out/icons/<set>/ into <set>/ of the repository. Returns the destination files."""
     copied = []
     icons = out / "icons"
     if icons.is_dir():
@@ -49,6 +63,9 @@ def copy_delta(out: Path, repo: Path) -> list[Path]:
 
 
 def commit(repo: Path, title: str, body: str) -> str:
+    """Commits the staged data files and icons on the update branch. Returns the branch name, or an empty string when
+    nothing changed.
+    """
     run(["git", "checkout", "-B", branch()], repo)
     # git add drops the whole pathspec list if one name matches nothing.
     existing = [f for f in COMMIT_FILES if (repo / f).exists()]
@@ -64,6 +81,7 @@ def commit(repo: Path, title: str, body: str) -> str:
 
 
 def branch() -> str:
+    """The update branch: ci/update-<KERNEL_VERSION>, or ci/update-local outside CI."""
     v = os.environ.get("KERNEL_VERSION", "local")
     return f"ci/update-{v}"
 
@@ -103,6 +121,7 @@ def publish(repo: Path, title: str, body: str, mode: str) -> None:
 
 
 def summarize(out: Path, repo: Path) -> str:
+    """The pull request text: icon count, the updated data files and the game version."""
     lines = []
     man = out / "manifest.json"
     if man.is_file():
@@ -124,6 +143,7 @@ def summarize(out: Path, repo: Path) -> str:
 
 
 def main() -> int:
+    """Copies, commits and publishes. Does nothing when there is no change."""
     ap = argparse.ArgumentParser(description="Copy artifacts and publish them")
     ap.add_argument("--repo", type=Path, default=ROOT / "data")
     ap.add_argument("--out", type=Path, default=ROOT / "out")
@@ -141,8 +161,9 @@ def main() -> int:
 
     if not out.is_dir():
         print(f"no output directory {out} — publishing the worktree as is")
+        # Without the Kaggle output (no icon delta) the data files already sit in the checkout.
         out = repo                                                                          
-                                                                              
+
     for f in KERNEL_FILES:
         src = out / f
         if src.is_file() and src.resolve() != (repo / f).resolve():

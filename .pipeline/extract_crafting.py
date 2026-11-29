@@ -1,4 +1,16 @@
-                      
+
+
+"""Builds items.craft.json: how every item is crafted, researched and how long it stays on the ground.
+
+Reads two game bundles with UnityPy. items.preload.bundle holds item definitions (objects with a `shortname`) and
+their blueprints (objects with `ingredients`). content.bundle holds the tech trees, which say at which workbench
+an item is researched and how many blueprint items the unlock costs.
+
+Every item gets a record with the same set of keys (FIELD_DEFAULTS), so readers never check for missing fields.
+Items that are only a redirect to another item (skins) get `skin_of`.
+
+Usage: python .pipeline/extract_crafting.py --game-dir <Rust root> [--out items.craft.json]
+"""
 
 import argparse
 import json
@@ -23,24 +35,27 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUT = SCRIPT_DIR.parent / "items.craft.json"
 
 RARITY_NAMES = ["None", "Common", "Uncommon", "Rare", "VeryRare"]
-                                                                                                           
+
 # ResearchTable.ScrapForResearch(...) – scrap cost of the research table
+# Scrap cost to research an item by rarity (0 none .. 4 very rare), as ResearchTable.ScrapForResearch computes it.
 RESEARCH_SCRAP_BY_RARITY = {0: 300, 1: 20, 2: 40, 3: 100, 4: 300}
-                                                             
+
+# Items that every player knows from the start (defaultBlueprint) cost a flat 10 scrap.
 DEFAULT_BLUEPRINT_RESEARCH_SCRAP = 10
 
-                                                                                          
+
+# Item categories whose craft time is capped (see effective_craft_time): the game ids 1 and 9.
 TIME_CAPPED_CATEGORIES = {1, 9}
 
-                                                                     
-                                                            
+
+# Seconds until a dropped item despawns, by despawn tier (taken from the item rarity when the item sets none).
 DESPAWN_SECONDS_BY_TIER = {0: 300, 1: 300, 2: 1200, 3: 2400, 4: 3600}
-                                                                       
+
+# Items flagged quickDespawn vanish after 30 seconds regardless of tier.
 QUICK_DESPAWN_SECONDS = 30
 
-                                                                                            
-                                                         
-                                                                      
+
+# The three workbench tech trees by asset name. The engineering tree (IO) is a separate tab, see ENGINEERING_TREE.
 NORMAL_TREES = {"TechTreeT0": "workbench1", "TechTreeT2": "workbench2", "TechTreeT3": "workbench3"}
 ENGINEERING_TREE = "TechTreeIO"
 # TechTreeData.techTreeLevel -> workbench (the io tree is level 0 but a separate tab).
@@ -52,14 +67,17 @@ BLUEPRINT_ITEM_BY_TIER = {
     "workbench3": "blueprintbook",
     "iotable": "blueprintfragment",
 }
-                                                                                       
+
+# Lower number wins when an item sits in several trees: workbench 1 before 2 before 3, the IO table counts as last.
 WORKBENCH_ORDER = {"workbench1": 1, "workbench2": 2, "workbench3": 3, "iotable": 9}
-                                                                          
-                                                                               
+
+
+# Blueprint.workbenchLevelRequired to workbench name. Level 0 means no workbench and maps to None.
 CRAFT_WORKBENCH_BY_LEVEL = {1: "workbench1", 2: "workbench2", 3: "workbench3", 4: "workbench4"}
 
-                                                                                 
-                                                                       
+
+# Every record has exactly these keys, with these values when the game says nothing. The key order of the
+# finished JSON is sorted, the contract is the set of keys.
 FIELD_DEFAULTS = {
     "craftable": False,
     "craft_workbench": None,
@@ -85,10 +103,14 @@ FIELD_DEFAULTS = {
 
 
 def normalize_name(s: str) -> str:
+    """Item shortnames in the bundle can contain %20 or spaces; the published shortnames use dots."""
     return s.replace("%20", " ").replace(" ", ".").strip()
 
 
 def pptr_name(af_by_cab, defs_by_path, src_af, pptr):
+    """Resolves a Unity object reference (file id + path id) to the shortname of the item it points to, or None.
+    File id 0 means the same bundle file; other ids index the externals of the source file.
+    """
     fid = pptr["m_FileID"]
     if fid == 0:
         t = defs_by_path.get(pptr["m_PathID"])
@@ -102,6 +124,9 @@ def pptr_name(af_by_cab, defs_by_path, src_af, pptr):
 
 
 def main() -> int:
+    """Reads both bundles, builds one record per item and writes the JSON. Prints warnings for unresolved references and
+    for items missing from or unknown to the repository's items.json.
+    """
     parser = argparse.ArgumentParser(description="Extract Rust item crafting data to items.craft.json.")
     parser.add_argument("--game-dir", default=None,
                         help=f"Rust install root ({ENV_GAME_DIR})")
@@ -115,7 +140,8 @@ def main() -> int:
     items_path = require_file(items_bundle(args.items_bundle, args.game_dir), "items.preload.bundle")
     content_path = require_file(content_bundle(args.content_bundle, args.game_dir), "content.bundle")
 
-                                                           
+    # Pass 1, items bundle: item definitions, blueprints, the item mods on each GameObject (used for the craft time
+    # cap) and redirects.
     env = UnityPy.load(str(items_path))
     defs_by_path = {}
     def_by_go = {}
@@ -155,6 +181,7 @@ def main() -> int:
 
     af_by_cab = {items_cab: items_af}
 
+    # Pass 2, content bundle: for every tech tree, the workbench tier of each item and what unlocking it costs.
     env2 = UnityPy.load(str(content_path))
     techtree_tier = {}
     techtree_chain_blueprints = {}
@@ -187,6 +214,8 @@ def main() -> int:
         entry_id = next((nid for nid, n in by_id.items() if n["group"] == "Entry"), None)
         memo = {}
 
+        # Blueprint items needed to reach a node from the entry node: the node itself plus the cheapest path of its
+        # inputs. Default blueprints and the entry node cost 0. A cycle is reported and counted as 0.
         def full_cost(nid, stack):
             if nid in memo:
                 return memo[nid]
@@ -210,18 +239,18 @@ def main() -> int:
                 continue
             level = "iotable" if is_engineering else tier
             prev = techtree_tier.get(n["sn"])
-                                                                                               
+
+            # An item in several trees keeps the lowest workbench; the engineering tree always wins.
             if (prev is None or level == "iotable"
                     or (prev != "iotable" and WORKBENCH_ORDER[level] < WORKBENCH_ORDER[prev])):
                 techtree_tier[n["sn"]] = level
                 techtree_chain_blueprints[n["sn"]] = (0 if n["sn"] in default_bp_items else 1,
                                                       full_cost(nid, frozenset()))
 
-                           
     result = {}
     stats = {"bp": 0, "no_ing_resolve": 0, "redirect_only": 0, "both": 0}
 
-                                                                           
+    # Item mod checks used by the craft time cap.
     def is_holdable(go):
         return "ItemModEntity" in go_mods.get(go, set())
 
@@ -232,6 +261,8 @@ def main() -> int:
         mods = go_mods.get(go, set())
         return bool({"ItemModEntity", "ItemModConsume", "ItemModConsumable"} & mods)
 
+    # The game caps the craft time of stackable, holdable, wearable and usable items and of the capped categories at
+    # 5 + 10 * workbench level seconds, unless the blueprint forces its time.
     def effective_craft_time(bp, go, def_tree):
         time_raw = float(bp["time"])
         if bp["ForceThisCraftTime"]:
@@ -305,7 +336,7 @@ def main() -> int:
         result[target] = rec
         stats["bp"] += 1
 
-                                                          
+    # Redirect items (skins and legacy names) point to the item they stand in for.
     for def_tree, red, src_af in redirects:
         base = pptr_name(af_by_cab, defs_by_path, src_af, red)
         if base is None:
@@ -319,7 +350,7 @@ def main() -> int:
             result[sn] = {"skin_of": base}
             stats["redirect_only"] += 1
 
-                                                     
+    # Final pass over all item definitions: fill missing fields, then rarity, stack size and despawn time.
     if len({t["shortname"] for t in defs_by_path.values()}) != len(defs_by_path):
         print("  warn: shortname collision after legacy name normalization")
     tree_by_short = {t["shortname"]: t for t in defs_by_path.values()}
@@ -329,6 +360,8 @@ def main() -> int:
         if sn:
             red_sn_by_short[def_tree["shortname"]] = sn
 
+    # Despawn time of an item. quickDespawn wins, then the item's despawn tier, then the tier of the item it
+    # redirects to, then its rarity. Redirects are followed at most 5 levels deep.
     def despawn_seconds(def_tree, depth=0):
         if depth > 5:
             return DESPAWN_SECONDS_BY_TIER[0]
@@ -355,7 +388,7 @@ def main() -> int:
         print(f"  warn: contract mismatch, {len(keysets)} key sets")
     result = {k: {f: r[f] for f in FIELD_DEFAULTS} for k, r in result.items()}
 
-                                                    
+    # Cross check against the repository's items.json, printed only, nothing is changed.
     items_json = SCRIPT_DIR.parent / "items.json"
     if items_json.is_file():
         repo = json.loads(items_json.read_text(encoding="utf-8"))

@@ -26,6 +26,7 @@ def cron_to_python(weekday: int) -> int:
 
 
 def env_int(name: str, fallback: int) -> int:
+    """An integer from an environment variable, or the fallback when it is unset or not a number (with a warning)."""
     raw = os.environ.get(name, "").strip()
     if not raw:
         return fallback
@@ -37,6 +38,7 @@ def env_int(name: str, fallback: int) -> int:
 
 
 def first_weekday_of_month(year: int, month: int, weekday: int) -> int:
+    """The day of the month (1 to 7) of the first given weekday, with Monday as 0."""
     for day in range(1, 8):
         if datetime(year, month, day, tzinfo=timezone.utc).weekday() == weekday:
             return day
@@ -44,6 +46,7 @@ def first_weekday_of_month(year: int, month: int, weekday: int) -> int:
 
 
 def evaluate(now: datetime, weekday: int, max_day: int) -> tuple[bool, str]:
+    """Whether `now` is the first `weekday` (cron numbering) of its month. Returns (run, reason), the reason says why not."""
     target = first_weekday_of_month(now.year, now.month, cron_to_python(weekday))
     name = WEEKDAYS[cron_to_python(weekday)]
     in_window = 1 <= now.day <= max_day
@@ -56,6 +59,7 @@ def evaluate(now: datetime, weekday: int, max_day: int) -> tuple[bool, str]:
 
 
 def main() -> int:
+    """Prints the decision and writes should_run and reason to the GitHub step output. --force always runs."""
     ap = argparse.ArgumentParser(description="Patch-day gate")
     ap.add_argument("--weekday", type=int,
                     default=env_int(ENV_TIME, 2),

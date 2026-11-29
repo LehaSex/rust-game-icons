@@ -1,4 +1,19 @@
-                      
+
+
+"""Syncs items.json and the icon files with the game's Bundles/items folder.
+
+The folder holds one <shortname>.json (itemid, name, category) and one <shortname>.png per item. Steps:
+  1. read the game items,
+  1.5. reconcile renames and retired items by itemid (reconcile.py),
+  2. compare with items.json: fix ids, apply renames, update English names, add new items,
+  3. generate the three icon sets for new items (or all with --regen-all),
+  4. write items.json (CRLF line endings, like the file already has).
+
+Icon sets: large/ 1080x1080 PNG (AI upscaled), small/ 180x180 PNG and webp/ 180x180 WebP (Lanczos resize).
+If the upscale fails for an icon, the large icon falls back to a plain Lanczos resize.
+
+Usage: python .pipeline/sync_icons.py --game-dir <Rust root> [--dry-run] [--regen-all] [--upscale-backend upscayl|torch|none]
+"""
 
 from __future__ import annotations
 
@@ -18,9 +33,6 @@ from paths import ENV_GAME_DIR, ENV_ITEMS_DIR, items_dir, resolve_items_dir, ups
 from reconcile import rename_icon_files
 import reconcile as rec
 
-                                                                             
-              
-                                                                             
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_REPO_DIR = SCRIPT_DIR.parent
@@ -33,7 +45,8 @@ SMALL_SIZE = 180
 WEBP_QUALITY = 90
 WEBP_METHOD = 4
 
-                                                  
+
+# The game's category names to the repository's folder names. Unknown categories fall back to DEFAULT_CATEGORY.
 CATEGORY_MAP = {
     "Ammunition": "ammo",
     "Attire": "attire",
@@ -52,36 +65,37 @@ CATEGORY_MAP = {
 }
 DEFAULT_CATEGORY = "items"
 
-                                                        
+
+# Display order of the categories.
 CATEGORY_ORDER = [
     "ammo", "attire", "components", "construction", "electrical", "food",
     "fun", "items", "medical", "misc", "resources", "tools", "traps", "weapons",
 ]
 
-                                                                             
-         
-                                                                             
 
 report: dict[str, list] = {}
 
 
 def prog(msg: str) -> None:
+    """Prints progress immediately (flush), so CI logs show it while the script is still running."""
     print(msg, flush=True)
 
 
 def log(section: str, line: str) -> None:
+    """Collects a line under a section name for the final report."""
     report.setdefault(section, []).append(line)
 
 
 def norm_shortname(s: str) -> str:
+    """Shortname in the repository's spelling: dots instead of spaces."""
     return s.replace("%20", " ").replace(" ", ".").strip()
 
 
-                                                                             
-                      
-                                                                             
-
 def load_game_items(game_dir: Path) -> dict[str, dict]:
+    """Reads every <shortname>.json of the game folder into {normalized shortname: {itemid, shortname, name, category, png}}.
+    Broken files and files without shortname or itemid are reported and skipped. When two files normalize to the same
+    key, the spelling without a space wins, and a different itemid is reported as a conflict.
+    """
     entries: dict[str, dict] = {}
     jsons = sorted(game_dir.glob("*.json"))
     prog(f"    json files in game: {len(jsons)}")
@@ -117,7 +131,8 @@ def load_game_items(game_dir: Path) -> dict[str, dict]:
                 "itemid_conflicts",
                 f"{key}: {rep['shortname']}={rep['itemid']} vs {sn}={itemid}",
             )
-                                                                             
+
+        # Two files for one item (an old name with a space and the current one): keep the data of the current spelling.
         if " " in rep["shortname"] and " " not in sn:
             rep["shortname"] = sn
             rep["name"] = str(data.get("Name", "")).strip()
@@ -125,11 +140,10 @@ def load_game_items(game_dir: Path) -> dict[str, dict]:
     return entries
 
 
-                                                                             
-                  
-                                                                             
-
 def premultiply_rgba(img: Image.Image) -> Image.Image:
+    """Multiplies the color channels by the alpha and makes the image opaque. The upscaler blends transparent pixels
+    into their neighbors, so without this the icon edges get dark or light halos. finalize_large undoes it.
+    """
     arr = np.asarray(img.convert("RGBA"), dtype=np.uint16)
     alpha = arr[..., 3:4]
     premul = (arr[..., :3] * alpha // 255).astype(np.uint8)
@@ -138,6 +152,10 @@ def premultiply_rgba(img: Image.Image) -> Image.Image:
 
 
 def finalize_large(upscaled: Image.Image, src_alpha: Image.Image | None, size: int) -> Image.Image:
+    """Turns the upscaler output back into an RGBA icon of the target size: resizes color and the original alpha
+    separately and divides the premultiplied color by the alpha again. Pixels with alpha below 8 become fully black
+    transparent, because dividing by a tiny alpha only amplifies noise.
+    """
     rgb = np.asarray(
         upscaled.convert("RGB").resize((size, size), Image.Resampling.LANCZOS),
         dtype=np.float32,
@@ -152,10 +170,14 @@ def finalize_large(upscaled: Image.Image, src_alpha: Image.Image | None, size: i
 
 
 def make_small(src: Image.Image, size: int) -> Image.Image:
+    """The small icon: the source resized to size x size with Lanczos."""
     return src.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
 
 
 def upscale_batch_torch(pairs: list[tuple[Path, Path]], total_label: str) -> set[Path]:
+    """Upscales the icons with tile_upscale.py (PyTorch, needs CUDA) in a temporary folder. Returns the destination
+    paths that were produced; the others are left to the caller's fallback.
+    """
     script = SCRIPT_DIR / "kernel" / "tile_upscale.py"
     if not script.is_file():
         prog(f"    ! not found {script}")
@@ -193,6 +215,7 @@ def upscale_batch_torch(pairs: list[tuple[Path, Path]], total_label: str) -> set
 
 
 def torch_model() -> Path:
+    """Path of the RealESRGAN weights: RUST_UPSCALER_MODEL_PATH, else .pipeline/models/RealESRGAN_x4plus.pth."""
     raw = os.environ.get("RUST_UPSCALER_MODEL_PATH", "").strip()
     if raw:
         return Path(raw)
@@ -200,6 +223,9 @@ def torch_model() -> Path:
 
 
 def upscale_batch(pairs: list[tuple[Path, Path]], total_label: str, backend: str = "upscayl") -> set[Path]:
+    """Upscales (source, destination) pairs with the chosen backend and returns the destinations that succeeded.
+    backend: `upscayl` (needs UPSCAYL_BIN), `torch` (Kaggle/CUDA) or `none` (no upscale, the caller resizes).
+    """
     if not pairs:
         return set()
     if backend == "torch":
@@ -245,11 +271,8 @@ def upscale_batch(pairs: list[tuple[Path, Path]], total_label: str, backend: str
     return done
 
 
-                                                                             
-                   
-                                                                             
-
 def insert_item(items: list[dict], entry: dict) -> None:
+    """Adds a record after the last record of its category, so items.json stays grouped by category."""
     cat = entry["category"]
     idx = [i for i, it in enumerate(items) if it["category"] == cat]
     if idx:
@@ -259,6 +282,9 @@ def insert_item(items: list[dict], entry: dict) -> None:
 
 
 def main() -> int:
+    """Runs the four steps described at the top of the file and prints a report of everything that changed.
+    Returns 1 when items.json or the game folder is missing.
+    """
     parser = argparse.ArgumentParser(description="Sync Rust icons with the repository")
     parser.add_argument("--dry-run", action="store_true", help="only show what would be done")
     parser.add_argument("--regen-all", action="store_true",
@@ -273,7 +299,6 @@ def main() -> int:
                         help="AI upscale backend: upscayl (Windows), torch (Kaggle/CUDA), none")
     args = parser.parse_args()
 
-                                                                        
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -295,10 +320,9 @@ def main() -> int:
     prog(f"Game folder: {game_dir}")
 
     items: list[dict] = json.loads(json_path.read_text(encoding="utf-8"))
-                                                                     
+
     by_key = {norm_shortname(it["image_name"]): it for it in items}
 
-                                                                              
     prog("\n[1/4] Reading game items...")
     game_items = load_game_items(game_dir)
     prog(f"    unique items: {len(game_items)}; records in repo: {len(items)}")
@@ -307,6 +331,7 @@ def main() -> int:
     active = rec.load_item_defs(game_dir.parent / "shared" / "items.preload.bundle", log=prog)
     if active is not None:
         prog(f"    registry: {len(active)} live item definitions")
+    # dead_keys are legacy aliases of another item (same itemid): they are skipped below and get no record or icon.
     rec_report, dead_keys = rec.reconcile_items(
         json_path,
         {k: e for k, e in game_items.items()},
@@ -322,7 +347,6 @@ def main() -> int:
         items = json.loads(json_path.read_text(encoding="utf-8"))
     by_key = {norm_shortname(it["image_name"]): it for it in items}
 
-                                                                              
     prog("\n[2/4] Reconciling with items.json...")
     icon_queue: list[tuple[str, Path]] = []
 
@@ -340,13 +364,12 @@ def main() -> int:
         if idx is not None:
             it = idx
 
-                                
+            # The game is the source for the id, the name in English and the shortname; Russian and the other languages stay.
             if it.get("id") != game["itemid"]:
                 log("id_fixed", f"{it['image_name']}: {it.get('id')} -> {game['itemid']}")
                 prog(f"    id: {it['image_name']} {it.get('id')} -> {game['itemid']}")
                 it["id"] = game["itemid"]
 
-                                                                  
             if it["image_name"] != key:
                 old = it["image_name"]
                 log("renamed", f"{old} -> {key}")
@@ -355,7 +378,6 @@ def main() -> int:
                     rename_icon_files(repo_dir, it["category"], old, key)
                 it["image_name"] = key
 
-                                                                                              
             if game["name"] and game["name"] != it["name"].get("en"):
                 old_en = it["name"].get("en")
                 log("name_updated", f"{key}: en {old_en!r} -> {game['name']!r} (ru preserved)")
@@ -363,7 +385,6 @@ def main() -> int:
                 it["name"]["en"] = game["name"]
             continue
 
-                       
         if not game["png"].exists():
             log("skipped_no_icon", f"{key}: {game['png'].name} not found — item not added (no icon)")
             prog(f"    ! {key}: png not found ({game['png'].name}) — skipped")
@@ -375,8 +396,7 @@ def main() -> int:
         log("added", f"[{category}] {key} (id {game['itemid']}): {en}")
         icon_queue.append((key, game["png"]))
 
-                                                                              
-                                                                              
+    # --regen-all queues every item that still has a source image in the game folder.
     if args.regen_all:
         icon_queue = [
             (it["image_name"], game_items[it["image_name"]]["png"])
@@ -420,8 +440,8 @@ def main() -> int:
             if n % 50 == 0:
                 prog(f"    prepared {n}/{len(icon_queue)}")
 
-                                                  
         with tempfile.TemporaryDirectory(prefix="rust-icons-premul-") as td:
+            # Large icons are upscaled in one batch after premultiplying (see premultiply_rgba), the small and webp icons need no upscale.
             premul_dir = Path(td) / "premul"
             premul_dir.mkdir()
             final_jobs = []
@@ -462,7 +482,6 @@ def main() -> int:
     else:
         prog("    everything up to date")
 
-                                                                              
     prog("\n[4/4] Writing items.json...")
     items = [it for it in items if it is not None]
     if not args.dry_run:

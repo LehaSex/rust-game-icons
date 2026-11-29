@@ -1,3 +1,12 @@
+"""Builds the Kaggle notebook (pipeline.ipynb) that runs kernel/pipeline.py.
+
+The notebook installs the requirements, finds the input dataset (the folder that holds needed.json), copies the
+kernel code and model out of the dataset, sets the environment and runs pipeline.py. The kernel code is not
+embedded: it travels in the dataset (see stage_delta.package_kernel).
+
+Usage: python .pipeline/scripts/render_kernel.py   (writes build/kernel/pipeline.ipynb)
+"""
+
 from __future__ import annotations
 
 import json
@@ -7,14 +16,19 @@ MD = "markdown"
 
 
 def code_cell(src: str) -> dict:
+    """A notebook code cell with the given source."""
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src}
 
 
 def md_cell(text: str) -> dict:
+    """A notebook markdown cell with the given text."""
     return {"cell_type": MD, "metadata": {}, "source": text}
 
 
 def layout_source() -> str:
+    """The source of the cell that finds the dataset folder and copies the kernel files to /kaggle/working. It looks for
+    needed.json below /kaggle/input because the mount path of a dataset differs between Kaggle versions.
+    """
     return (
         "import os, shutil\n"
         "from pathlib import Path\n"
@@ -46,6 +60,9 @@ def layout_source() -> str:
 
 
 def build_notebook(pipeline_py: Path, requirements: str, model_note: str = "") -> dict:
+    """The notebook as a dict, ready for json.dumps. `requirements` is the text of requirements-kernel.txt;
+    `model_note` is an optional extra markdown cell.
+    """
     install = (
         "from pathlib import Path\n"
         f"Path('/kaggle/working/requirements.txt').write_text({requirements!r}, encoding='utf-8')\n"

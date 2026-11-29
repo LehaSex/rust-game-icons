@@ -48,6 +48,7 @@ WORKFLOWS = ("GITHUB_ACTIONS", "GITHUB_WORKFLOW")
 
 
 def die(msg: str) -> NoReturn:
+    """Prints the message to stderr and exits with code 1."""
     print(f"error: {msg}", file=sys.stderr)
     raise SystemExit(1)
 
@@ -65,6 +66,9 @@ def untrusted_context() -> str:
 
 
 def find_tool(explicit: str | None) -> Path:
+    """Path of the DepotDownloader program: the explicit path, else DEPOTDOWNLOADER, else the PATH. Exits with the download
+    link when it is not found.
+    """
     if explicit or os.environ.get(ENV_TOOL):
         path = Path(explicit or os.environ[ENV_TOOL]).expanduser()
         if not path.is_file():
@@ -82,6 +86,9 @@ def find_tool(explicit: str | None) -> Path:
 
 
 def build_argv(tool: Path, args: argparse.Namespace, username: str | None) -> list[str]:
+    """The DepotDownloader command line from the flags. The app defaults to the Rust server (anonymous) or the client
+    (logged in). The username goes on the command line, the password never does (see stdin_payload).
+    """
     app = args.app
     if app is None:
         app = RUST_SERVER_APP if args.anonymous else RUST_CLIENT_APP
@@ -126,6 +133,9 @@ def stdin_payload(password: str, guard_codes: list[str]) -> str:
 
 
 def run(cmd: list[str], payload: str, secrets: tuple[str, ...]) -> int:
+    """Starts the tool, writes the password and guard codes to its stdin and prints its output with every secret replaced
+    by ********. Returns the exit code of the tool.
+    """
     print("$ " + " ".join(cmd), flush=True)
     print(f"  (auth: stdin, {len(payload.splitlines())} line(s) withheld)", flush=True)
 
@@ -154,6 +164,9 @@ def run(cmd: list[str], payload: str, secrets: tuple[str, ...]) -> int:
 
 
 def main() -> int:
+    """Downloads depots anonymously or with a Steam login. A login needs STEAM_USERNAME (or --username), STEAM_PASSWORD and
+    normally a maFile for the guard codes; it is refused in pull request runs. --dry-run prints the command only.
+    """
     ap = argparse.ArgumentParser(
         description="Download Steam depots, with optional maFile Steam Guard auth"
     )

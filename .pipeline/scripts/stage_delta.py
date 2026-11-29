@@ -1,4 +1,16 @@
 
+"""Prepares what the Kaggle kernel needs: the delta, meaning the items that exist in the game but not yet in items.json.
+
+Steps: read the game items (aliases normalized), reconcile renames and retired items in items.json (reconcile.py),
+then write the delta package: needed.json (items to build), src/<shortname>.png (their game icons) and, unless
+--no-kernel, the kernel code and model. With --dataset-slug a dataset-metadata.json is written for publishing.
+
+When run in GitHub Actions it also writes the step outputs has_delta, delta_count and reconciled and a summary.
+If the delta is empty there is no reason to start Kaggle.
+
+Usage: python .pipeline/scripts/stage_delta.py --game-dir <Rust root> --repo-dir . --out delta-pkg [--dataset-slug owner/name]
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -20,6 +32,7 @@ PIPELINE = Path(__file__).resolve().parents[2] / ".pipeline"
 
 
 def repo_shortnames(repo_dir: Path) -> set[str]:
+    """The shortnames in the repository's items.json. Ends the script when the file is missing."""
     path = repo_dir / "items.json"
     if not path.is_file():
         sys.exit(f"no items.json in {repo_dir}")
@@ -29,6 +42,7 @@ def repo_shortnames(repo_dir: Path) -> set[str]:
 
 
 def report_reconcile(report: dict[str, list[str]], summary: Path | None) -> None:
+    """Appends the reconciliation report as Markdown to the GitHub step summary, when there is one and it has content."""
     if summary is None or not any(report.values()):
         return
     with summary.open("a", encoding="utf-8") as fh:
@@ -80,6 +94,7 @@ def game_items(items_path: Path) -> tuple[dict[str, dict], list[dict]]:
 
 
 def report_aliases(notes: list[dict], known: set[str], summary: Path | None) -> None:
+    """Prints the alias normalization and appends it to the step summary. `known` marks aliases the repository already has."""
     if not notes:
         print("  alias normalisation: nothing to rename")
         return
@@ -146,6 +161,7 @@ def norm_category(cat: str | None) -> str:
 
 
 def main() -> int:
+    """Builds the delta package as described at the top of the file."""
     ap = argparse.ArgumentParser(description="Assemble the icon delta for Kaggle")
     ap.add_argument("--game-dir", default=None)
     ap.add_argument("--items-dir", default=None)
@@ -213,6 +229,8 @@ def main() -> int:
             "itemid": meta.get("itemid"),
             "name": meta.get("name"),
             "category": norm_category(meta.get("category")),
+            # merge_by_id tells the merge step that the id identifies the item reliably: it is in the game's registry, or (without
+            # registry) used by exactly one game file.
             "merge_by_id": (meta.get("itemid") in active) if active is not None
             else game_id_counts.get(meta.get("itemid")) == 1,
         })
@@ -253,11 +271,13 @@ def main() -> int:
 
 
 def summary_path() -> Path | None:
+    """Path of the GitHub step summary file, or None outside GitHub Actions."""
     raw = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
     return Path(raw) if raw else None
 
 
 def set_outputs(payload: list[dict], reconciled: bool) -> None:
+    """Writes has_delta, delta_count and reconciled to GITHUB_OUTPUT for the later workflow steps. No-op outside Actions."""
     raw = os.environ.get("GITHUB_OUTPUT", "").strip()
     if not raw:
         return

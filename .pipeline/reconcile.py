@@ -1,17 +1,30 @@
+"""Keeps items.json and the icon files in step with the game when items are renamed or retired.
+
+The game's item registry (shortname plus itemid) is the truth. plan() compares it with the records of items.json
+and returns operations: `rename` a record whose shortname changed but whose id lives on, or `delete` a record that
+is a dead legacy alias or was retired. apply() carries them out on the records and on the icon files in
+large/, small/ and webp/. Nothing is guessed: an id with no unambiguous heir is reported and left alone.
+"""
+
 from __future__ import annotations
 
 import json
 from collections import Counter
 from pathlib import Path
 
+# (folder, file extension) of each icon set.
 ICON_SETS = (("large", "png"), ("small", "png"), ("webp", "webp"))
 
 
 def norm_shortname(s: str) -> str:
+    """Shortname in the repository's spelling: dots instead of spaces."""
     return (s or "").replace("%20", " ").replace(" ", ".").strip()
 
 
 def load_item_defs(items_bundle: Path, log=print) -> dict[str, int] | None:
+    """Reads {shortname: itemid} from items.preload.bundle. Returns None, with a message, when UnityPy is missing, the
+    bundle cannot be read or holds no item definitions; callers then skip the reconciliation.
+    """
     try:
         import UnityPy
     except ImportError:
@@ -39,6 +52,7 @@ def load_item_defs(items_bundle: Path, log=print) -> dict[str, int] | None:
 
 
 def rename_icon_files(repo_dir: Path, category: str, old: str, new: str) -> int:
+    """Renames the icon of an item in every icon set. An existing target is never overwritten. Returns how many files moved."""
     candidates = {old, old.replace("%20", " ")}
     moved = 0
     for sub, ext in ICON_SETS:
@@ -55,6 +69,7 @@ def rename_icon_files(repo_dir: Path, category: str, old: str, new: str) -> int:
 
 
 def delete_icon_files(repo_dir: Path, category: str, name: str) -> int:
+    """Deletes the icon of an item in every icon set. Returns how many files were removed."""
     removed = 0
     for sub, ext in ICON_SETS:
         p = repo_dir / sub / category / f"{name}.{ext}"
@@ -66,6 +81,9 @@ def delete_icon_files(repo_dir: Path, category: str, name: str) -> int:
 
 def move_icon_files(repo_dir: Path, old_category: str, old: str,
                     new_category: str, new: str) -> str:
+    """Moves the icon of a removed record to the category of the record that replaces it. Returns "moved", or "dropped"
+    when nothing was moved (no source file, or the target already existed and the source was deleted).
+    """
     result = "dropped"
     for sub, ext in ICON_SETS:
         src = repo_dir / sub / old_category / f"{old}.{ext}"
@@ -83,6 +101,9 @@ def move_icon_files(repo_dir: Path, old_category: str, old: str,
 
 def plan(items: list[dict], game: dict[str, dict],
          active: dict[str, int]) -> tuple[list[dict], dict[str, str]]:
+    """Compares the records with the game and returns (operations, dead). `dead` maps each legacy key that the registry
+    does not confirm to the shortname that replaces it, or to an empty string for an item retired outright.
+    """
     game_keys = set(game)
 
     by_key = {norm_shortname(i["image_name"]): i for i in items if i.get("image_name")}
@@ -123,6 +144,7 @@ def plan(items: list[dict], game: dict[str, dict],
     renames: dict[int, dict] = {}
     ops: list[dict] = []
 
+    # Three passes, in this order. The numbers in the comments refer to it.
     # 1. dead legacy keys ("mini fridge" -> "mini.fridge" beside "minifridge")
     # and retired items (no heir at all -> target ""). The record under the
     # dead key belongs to the canonical one: rename it there when the
@@ -181,6 +203,9 @@ def plan(items: list[dict], game: dict[str, dict],
 
 def apply(items: list[dict], ops: list[dict], repo_dir: Path | None = None,
           dry_run: bool = False, log=print) -> dict[str, list[str]]:
+    """Executes the operations: renames first, then deletes in reverse order. With dry_run nothing on disk changes,
+    only the records in memory. Returns the report per section.
+    """
     report: dict[str, list[str]] = {"renamed_by_id": [], "removed_stale": []}
 
     for op in ops:
@@ -218,6 +243,7 @@ def apply(items: list[dict], ops: list[dict], repo_dir: Path | None = None,
 
 
 def print_report(report: dict[str, list[str]], log=print) -> None:
+    """Logs the report, one block per non-empty section."""
     for section, lines in report.items():
         if not lines:
             continue
@@ -227,6 +253,7 @@ def print_report(report: dict[str, list[str]], log=print) -> None:
 
 
 def summary_lines(report: dict[str, list[str]]) -> list[str]:
+    """The report as Markdown tables (old and new shortname), used for the pull request text."""
     out: list[str] = []
     for section, lines in report.items():
         if not lines:
@@ -244,6 +271,9 @@ def summary_lines(report: dict[str, list[str]]) -> list[str]:
 def reconcile_items(items_path: Path, game: dict[str, dict], repo_dir: Path | None = None,
                     active: dict[str, int] | None = None,
                     log=print) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Plans and applies the changes to items.json and rewrites the file only when something changed.
+    Without the registry (active is None) nothing happens.
+    """
     items = json.loads(items_path.read_text(encoding="utf-8"))
     if isinstance(items, dict):
         items = items.get("items", [])

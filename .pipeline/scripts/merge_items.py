@@ -32,6 +32,9 @@ VALID = {"ammo", "attire", "components", "construction", "electrical", "food",
 
 
 def normalize_category(raw: object) -> str:
+    """The game's category spelling (any case, singular or plural) as one of the repository's folder names;
+    anything unknown becomes `items`.
+    """
     if not isinstance(raw, str):
         return DEFAULT_CATEGORY
     key = raw.strip().lower()
@@ -40,6 +43,7 @@ def normalize_category(raw: object) -> str:
 
 
 def load_items(path: Path) -> list[dict]:
+    """The records of items.json, from a plain list or from an object with an `items` list."""
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, list):
         return data
@@ -50,6 +54,11 @@ def load_items(path: Path) -> list[dict]:
 
 
 def main() -> int:
+    """Adds the delta items to items.json. With --manifest only the items the kernel actually produced icons for are merged;
+    the rest stay for the next run, and a missing manifest stops the merge. An item whose itemid belongs to exactly one
+    other record and is marked merge_by_id is a rename of that record: it is renamed and its icons move, no new
+    record is added. Already known shortnames are skipped. --dry-run only prints.
+    """
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")

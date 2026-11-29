@@ -1,4 +1,15 @@
 
+"""The program that runs inside the Kaggle kernel (free GPU) to build the icons of new or changed items.
+
+Input folder (DELTA_INPUT, default /kaggle/input/rust-icons-delta): needed.json (the items to build) and src/<shortname>.png
+(the game's icon). Output folder (DELTA_OUT, default /kaggle/working): icons/{large,small,webp}/<category>/ and a
+manifest.json with the counts. The GitHub side (stage_delta.py, kaggle_dispatch.py, open_pr.py) prepares the input and
+collects the output.
+
+Large icons are upscaled with RealESRGAN by tile_upscale.py. When that fails for an icon, the large icon is a plain
+Lanczos resize, so every requested item still gets all three icons.
+"""
+
 from __future__ import annotations
 
 import json
@@ -17,6 +28,8 @@ OUT = Path(os.environ.get("DELTA_OUT", "/kaggle/working"))
 # against the true 1080 source, averaged over 128/180/256 px inputs:
 # 26.55 dB / 0.7993, against 25.48 / 0.7811 for plain Lanczos.
 # On Kaggle the weights sit next to this file; in the repository one level up.
+# Where the RealESRGAN weights are: UPSCALER_MODEL, else next to this file (as uploaded to Kaggle), else the
+# .pipeline/models folder of the repository.
 MODEL = Path(os.environ.get("UPSCALER_MODEL")
              or (HERE / "models" / "RealESRGAN_x4plus.pth"))
 if not MODEL.is_file():
@@ -26,6 +39,7 @@ LARGE_SIZE = 1080
 SMALL_SIZE = 180
 WEBP_QUALITY = 90
 
+# The categories that exist as folders. An item with another category is still built, but reported.
 REQUIRED_CATEGORIES = {
     "ammo", "attire", "components", "construction", "electrical", "food",
     "fun", "items", "medical", "misc", "resources", "tools", "traps", "weapons",
@@ -33,10 +47,12 @@ REQUIRED_CATEGORIES = {
 
 
 def log(msg: str) -> None:
+    """Prints immediately (flush), so the kernel log shows progress while the script is still running."""
     print(msg, flush=True)
 
 
 def load_needed() -> list[dict]:
+    """The items of needed.json. Empty list, with a message, when the file does not exist."""
     path = INPUT / "needed.json"
     if not path.is_file():
         log("no needed.json — nothing to do")
@@ -46,6 +62,9 @@ def load_needed() -> list[dict]:
 
 
 def upscale_batch(src_dir: Path, stage_dir: Path, names: list[str]) -> set[str]:
+    """Copies the source icons of the given names into a staging folder and runs tile_upscale.py on it.
+    Returns the names for which an upscaled icon was produced.
+    """
     in_dir = stage_dir / "in"
     out_dir = stage_dir / "out"
     in_dir.mkdir(parents=True, exist_ok=True)
@@ -78,6 +97,9 @@ def upscale_batch(src_dir: Path, stage_dir: Path, names: list[str]) -> set[str]:
 
 
 def finalize(small_name: str, large_src: Path | None, item: dict) -> bool:
+    """Writes the three icons of one item: small and webp from the source (180 px), large from the upscaled file or,
+    without it, a Lanczos resize to 1080 px. Returns False when the item has no source icon.
+    """
     name = item["shortname"]
     cat = item.get("category") or "items"
     small_src = INPUT / "src" / f"{name}.png"
@@ -104,6 +126,7 @@ def finalize(small_name: str, large_src: Path | None, item: dict) -> bool:
 
 
 def shutil_copy(src: Path, dst: Path) -> None:
+    """Copies a file by bytes."""
     dst.write_bytes(src.read_bytes())
 
 
@@ -111,6 +134,9 @@ MANIFEST = OUT / "manifest.json"
 
 
 def write_manifest(manifest: dict) -> None:
+    """Writes manifest.json (counts and the written item names). open_pr.py must not copy this file into the repository,
+    because the repository has its own manifest.json with the game build.
+    """
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -118,6 +144,7 @@ def write_manifest(manifest: dict) -> None:
 
 
 def main() -> int:
+    """Builds the icons of every item in needed.json and writes the manifest. An empty delta is not an error."""
     needed = load_needed()
     if not needed:
         log("empty delta — skipping the run")

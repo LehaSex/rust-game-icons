@@ -1,4 +1,17 @@
 
+"""Checks the pipeline output before it is published. Needs no secrets, no game files and no network, so the
+`validate` workflow also runs it on every pull request.
+
+Checks, in order: the category of every item, duplicate ids and names, all data files parse, the JSON Schemas
+(items.json, items.compact.json), craft and recycle cover every item, the language order of items.compact.json,
+the icon files (present, 180 or 1080 px, no orphans), no translation regression and no shrinking table against a
+baseline branch, and with --out the Kaggle delta.
+
+Errors fail the run (exit 1), warnings and notes are only printed.
+
+Usage: python .pipeline/scripts/validate_outputs.py --repo-dir . [--baseline main] [--out out]
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -27,23 +40,28 @@ CATEGORIES = {"ammo", "attire", "components", "construction", "electrical", "foo
 
 
 class Report:
+    """Collects the findings of a validation run: errors (fail the run), warnings and notes (information)."""
     def __init__(self) -> None:
         self.errors: list[str] = []
         self.warnings: list[str] = []
         self.notes: list[str] = []
 
     def err(self, msg: str) -> None:
+        """Records an error."""
         self.errors.append(msg)
 
     def warn(self, msg: str) -> None:
+        """Records a warning."""
         self.warnings.append(msg)
 
     def note(self, msg: str) -> None:
+        """Records an informational line."""
         self.notes.append(msg)
 
     def print(self) -> None:
-                                                                               
-                                                                   
+
+        # Notes first so the errors are the last thing in the log.
+        """Prints notes, then warnings, then errors."""
         for n in self.notes:
             print(f"  · {n}")
         for w in self.warnings:
@@ -53,6 +71,7 @@ class Report:
 
 
 def load(repo: Path, name: str, rep: Report):
+    """Reads a JSON file of the repository. A missing or broken file is recorded as an error and None is returned."""
     path = repo / name
     if not path.is_file():
         rep.err(f"missing file {name}")
@@ -65,6 +84,7 @@ def load(repo: Path, name: str, rep: Report):
 
 
 def as_items(data) -> list[dict]:
+    """The list of item records from either file shape: a plain list, or an object with an `items` or `data` list."""
     if isinstance(data, list):
         return data
     if isinstance(data, dict):
@@ -75,6 +95,7 @@ def as_items(data) -> list[dict]:
 
 
 def as_keys(data) -> dict:
+    """The shortname to record table from either shape: a plain object, an object with an `items` object, or a list."""
     if isinstance(data, dict):
         if isinstance(data.get("items"), dict):
             return data["items"]
@@ -85,6 +106,9 @@ def as_keys(data) -> dict:
 
 
 def check_schemas(repo: Path, rep: Report) -> None:
+    """Validates items.json and items.compact.json against the JSON Schemas in .pipeline/schemas. Skipped with a warning
+    when the jsonschema package is missing.
+    """
     if jsonschema is None:
         rep.warn("jsonschema is not installed, schema validation skipped (pip install jsonschema)")
         return
@@ -105,16 +129,17 @@ def check_schemas(repo: Path, rep: Report) -> None:
 
 
 def check_keys(items, craft, recycle, rep: Report) -> None:
+    """Warns when craft or recycle data has no record for some item of items.json."""
     names = {i["image_name"] for i in items if i.get("image_name")}
     rep.note(f"items in items.json: {len(names)}")
     for label, table in (("items.craft.json", as_keys(craft)), ("items.recycle.json", as_keys(recycle))):
         if not table:
             rep.err(f"{label} is empty or unreadable")
             continue
+        # Missing coverage is only a warning. The first five names are printed.
         missing = names - set(table)
         if missing:
-                                                                            
-                                                                                   
+
             sample = sorted(missing)[:5]
             rep.warn(f"{label}: no record for {len(missing)} items, for example {sample}")
         else:
@@ -122,6 +147,7 @@ def check_keys(items, craft, recycle, rep: Report) -> None:
 
 
 def check_compact(compact, rep: Report) -> None:
+    """items.compact.json must hold exactly the names en, zh-cn, ru in this order (the first 50 items are checked)."""
     items = as_items(compact)
     if not items:
         rep.err("items.compact.json is empty")
@@ -137,6 +163,9 @@ def check_compact(compact, rep: Report) -> None:
 
 
 def check_icons(repo: Path, items, rep: Report) -> None:
+    """Every item needs a small and a large PNG. Reports icons without an item and, for up to 50 files per set, a wrong
+    size or a corrupt image. Does not check webp/.
+    """
     names = {i["image_name"] for i in items if i.get("image_name")}
     by_cat = {i["category"]: i["image_name"] for i in items if i.get("image_name")}
 
@@ -195,6 +224,9 @@ def check_icons(repo: Path, items, rep: Report) -> None:
 
 
 def baseline_json(repo: Path, name: str, baseline: str) -> object | None:
+    """The JSON of a file at the baseline git revision. On failure a message string is returned instead, which the caller
+    reports as a warning.
+    """
     try:
         raw = subprocess.run(["git", "show", f"{baseline}:{name}"], cwd=repo,
                              capture_output=True, text=True, encoding="utf-8", timeout=60)
@@ -243,6 +275,7 @@ def check_shrinkage(repo: Path, rep: Report, baseline: str | None, tolerance: fl
 
 
 def check_translation_regression(repo: Path, items, baseline: str | None, rep: Report) -> None:
+    """An item that had a Russian translation on the baseline must not lose it (error). New items without one only warn."""
     def untranslated_map(lst: list[dict]) -> dict[str, bool]:
         return {i.get("image_name"): i.get("name", {}).get("ru", "") == i.get("name", {}).get("en", "")
                 for i in lst if i.get("image_name")}
@@ -276,6 +309,7 @@ def check_translation_regression(repo: Path, items, baseline: str | None, rep: R
 
 
 def check_delta(out: Path, repo: Path, rep: Report) -> None:
+    """Checks the Kaggle output: counts from its manifest, the icon folders, and that no icon overwrote an existing one."""
     if not out.is_dir():
         return
     man = out / "manifest.json"
@@ -304,6 +338,7 @@ def check_delta(out: Path, repo: Path, rep: Report) -> None:
 
 
 def check_duplicates(items, rep: Report) -> None:
+    """The same image_name twice is an error. An itemid shared by several records is a warning, because aliases are legal."""
     by_id: dict = {}
     by_name: dict = {}
     for i in items:
@@ -320,6 +355,7 @@ def check_duplicates(items, rep: Report) -> None:
 
 
 def main() -> int:
+    """Runs all checks and returns 1 when there is at least one error."""
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")

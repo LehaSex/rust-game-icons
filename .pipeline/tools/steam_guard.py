@@ -50,10 +50,12 @@ class GuardError(RuntimeError):
 
 
 def repo_root() -> Path:
+    """The root folder of this repository."""
     return Path(__file__).resolve().parents[2]
 
 
 def in_repo(path: Path) -> bool:
+    """Whether the path lies inside the repository work tree. A maFile there could be committed by accident."""
     try:
         path.resolve().relative_to(repo_root())
         return True
@@ -62,6 +64,7 @@ def in_repo(path: Path) -> bool:
 
 
 def _b64(value: object, field: str) -> bytes:
+    """Decodes a base64 field of the maFile. The error names the field, never the value."""
     if not isinstance(value, str):
         raise GuardError(f"maFile field '{field}' must be a string, got {type(value).__name__}")
     try:
@@ -89,6 +92,7 @@ def time_offset(url: str = TIME_URL, timeout: float = 5.0) -> int:
 
 
 def _remote_seconds(body: str) -> float | None:
+    """The server time from the answer of Steam's time service, or None when the answer is not in the expected shape."""
     try:
         payload = json.loads(body)["response"]
         return float(payload["server_time"]) + float(payload.get("server_time_buffer", 0))
@@ -124,6 +128,7 @@ def codes(secrets: dict, count: int = 3, offset: int | None = None) -> list[str]
 
 
 def validate(data: object) -> dict:
+    """Checks that the data is an object with a decodable shared_secret (and identity_secret when present) and returns it."""
     if not isinstance(data, dict):
         raise GuardError("maFile must be a JSON object")
     missing = [k for k in REQUIRED if not data.get(k)]
@@ -193,6 +198,7 @@ def redact(text: str, needles: tuple[str, ...] = ()) -> str:
 
 
 def warn_unknown(data: dict) -> list[str]:
+    """The names of maFile fields this module does not know, sorted. Only used for the note of the command line check."""
     return sorted(k for k in data if k not in KNOWN)
 
 

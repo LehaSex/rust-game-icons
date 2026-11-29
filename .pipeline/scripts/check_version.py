@@ -28,18 +28,24 @@ DEFAULT_TIMEOUT = 30
 
 
 class VersionError(RuntimeError):
+    """The manifest could not be read or has an unexpected shape."""
     pass
 
 
 class Outputs:
+    """Collects the GitHub Actions step outputs (should_run, reason, local_version, remote_version), prints them and
+    appends them to the GITHUB_OUTPUT file. Without that variable they are only printed.
+    """
     def __init__(self) -> None:
         self._path = os.environ.get("GITHUB_OUTPUT", os.devnull)
         self._lines: list[str] = []
 
     def set(self, name: str, value: object) -> None:
+        """Queues one name=value output."""
         self._lines.append(f"{name}={value}")
 
     def flush(self) -> None:
+        """Prints the queued outputs and appends them to the output file. A file that cannot be written is ignored."""
         for line in self._lines:
             print(line)
         try:
@@ -50,10 +56,14 @@ class Outputs:
 
 
 def _redacted(target: str, key: str) -> str:
+    """The URL without its query string, so the public key does not end up in error messages."""
     return target.split("?", 1)[0] if key else target
 
 
 def fetch_manifest(url: str, key: str, timeout: int) -> dict:
+    """Reads the Facepunch manifest as a JSON object. Every failure (no key, HTTP error, network, bad JSON, wrong shape)
+    is raised as VersionError with the URL shown without the key.
+    """
     if not key:
         raise VersionError(f"{ENV_KEY} is empty; the manifest endpoint needs a public_key")
 
@@ -78,6 +88,7 @@ def fetch_manifest(url: str, key: str, timeout: int) -> dict:
 
 
 def fetch_changesets(url: str, key: str, timeout: int) -> dict:
+    """The `Changesets` block of the manifest, e.g. {"Main": 167781, "Staging": 168230}. Main must be an integer."""
     payload = fetch_manifest(url, key, timeout)
     changesets = payload.get("Changesets")
     if not isinstance(changesets, dict):
@@ -90,6 +101,9 @@ def fetch_changesets(url: str, key: str, timeout: int) -> dict:
 
 
 def read_local(path: Path) -> int | None:
+    """The build number recorded in manifest.json, or None when the file or the number does not exist yet.
+    A file that exists but is broken raises VersionError.
+    """
     if not path.is_file():
         return None
     try:
@@ -107,6 +121,10 @@ def read_local(path: Path) -> int | None:
 
 
 def main() -> int:
+    """Decides whether the pipeline must run and writes the answer as step outputs. Always returns 0, the decision is in
+    the outputs. The live Main changeset against the recorded one: higher runs, equal or lower skips. When the manifest
+    cannot be read: `--on-error skip` (default) skips, `patch-day` falls back to is_patch_day. --force always runs.
+    """
     ap = argparse.ArgumentParser(description="Version gate")
     ap.add_argument("--url", default=DEFAULT_URL,
                     help=f"manifest endpoint (default {DEFAULT_URL})")

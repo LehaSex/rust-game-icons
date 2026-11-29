@@ -24,11 +24,13 @@ BOT_EMAIL = "actions@users.noreply.github.com"
 
 
 def optional_int(raw: str) -> int | None:
+    """An integer from text, or None for empty text."""
     raw = (raw or "").strip()
     return int(raw) if raw else None
 
 
 def git(args: list[str], repo: Path, check: bool = True) -> subprocess.CompletedProcess:
+    """Runs a git command in the repository. With check set, a failure ends the script with git's error output."""
     proc = subprocess.run(args, cwd=repo, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
     print("$", " ".join(args[:2]), "…")
@@ -38,6 +40,9 @@ def git(args: list[str], repo: Path, check: bool = True) -> subprocess.Completed
 
 
 def write_version(path: Path, version: int, when: str) -> bool:
+    """Writes version and updated_at into manifest.json and keeps other keys. Returns False, and does not touch the file,
+    when that version is already recorded.
+    """
     data: dict = {}
     if path.is_file():
         try:
@@ -61,6 +66,10 @@ def write_version(path: Path, version: int, when: str) -> bool:
 
 
 def main() -> int:
+    """Records the build in manifest.json and stages it. Without --version the live Changesets.Main is used. With --push
+    it is also committed as the github-actions bot and pushed to VERSION_BRANCH (default main) of DATA_REPO. A version
+    below 1 is refused.
+    """
     ap = argparse.ArgumentParser(description="Stamp the processed build into manifest.json")
     ap.add_argument("--version", type=optional_int, default=None,
                     help="build number to record; fetched from the manifest when omitted or empty")

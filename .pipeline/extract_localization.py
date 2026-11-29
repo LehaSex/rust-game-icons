@@ -1,3 +1,10 @@
+"""Unpacks the game's localization JSON files (assets/localization/<language>/<name>.json) from content.bundle
+into one folder per language. sync_translations.py reads that folder.
+
+Usage: python .pipeline/extract_localization.py --game-dir <Rust root> [--out <dir>]
+Exit code 1 when no file was found.
+"""
+
 import argparse
 import json
 import re
@@ -15,6 +22,7 @@ KEY_RE = re.compile(r"^assets/localization/([^/]+)/([^/]+\.json)$")
 
 
 def main() -> int:
+    """Reads every localization asset out of the bundle, checks that it is valid JSON and writes it unchanged."""
     parser = argparse.ArgumentParser(description="Extract Rust localization files from the game bundle.")
     parser.add_argument("--game-dir", default=None,
                         help=f"Rust install root ({ENV_GAME_DIR})")

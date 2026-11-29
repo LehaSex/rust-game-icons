@@ -1,4 +1,13 @@
 
+"""Upscales icons 4x with a RealESRGAN model on PyTorch (GPU when available, else CPU) and writes 1080x1080 RGBA PNGs.
+Replaces Upscayl, which only runs on Windows.
+
+Big images are cut into tiles with a padded border, so they fit into GPU memory; the border is cut off again
+after upscaling to hide the seams. The weights file is downloaded on first use when it is missing.
+
+Usage: python tile_upscale.py --in-dir <pngs> --out-dir <result> --model <RealESRGAN_x4plus.pth> [--tile 512] [--fp32]
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -21,10 +30,14 @@ MODEL_URLS = {
 
 
 def device() -> str:
+    """"cuda" when a GPU is available, else "cpu"."""
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def ensure_model(path: Path) -> Path:
+    """Returns the weights path. A missing RealESRGAN_x4plus.pth is downloaded; a download under 1 MB is refused as broken.
+    Other missing models exit with a message.
+    """
     if path.is_file():
         return path
     url = MODEL_URLS.get(path.name)
@@ -52,6 +65,7 @@ def ensure_model(path: Path) -> Path:
 
 
 def load_model(path: Path, dev: str, half: bool):
+    """Loads the weights with spandrel, moves them to the device and returns (model, scale). Half precision only on CUDA."""
     from spandrel import ImageModelDescriptor, ModelLoader
 
     desc = ModelLoader().load_from_file(str(path))
@@ -65,12 +79,16 @@ def load_model(path: Path, dev: str, half: bool):
 
 
 def to_tensor(rgb: np.ndarray, dev: str, half: bool) -> "torch.Tensor":
+    """An RGB array (height, width, 3, 0 to 255) as a batch of one float tensor with values 0 to 1."""
     arr = np.ascontiguousarray(rgb.transpose(2, 0, 1)).astype(np.float32) / 255.0
     t = torch.from_numpy(arr).unsqueeze(0).to(dev)
     return t.half() if half else t
 
 
 def upscale_tensor(model, tensor, scale: int, tile: int, tile_pad: int, half: bool):
+    """Runs the model on the tensor, tile by tile when the image is larger than `tile`. Every tile is processed with
+    `tile_pad` extra pixels on each side that are cut away from the result.
+    """
     if tile <= 0 or (tensor.shape[-1] <= tile and tensor.shape[-2] <= tile):
         with torch.no_grad():
             return model(tensor)
@@ -96,12 +114,14 @@ def upscale_tensor(model, tensor, scale: int, tile: int, tile_pad: int, half: bo
 
 def upscale_one(model, scale: int, src: Path, dst: Path, dev: str, tile: int,
                 tile_pad: int, half: bool) -> None:
+    """Upscales one icon. The color is multiplied by the alpha first (premultiplied), because the model would otherwise
+    blend transparent pixels into the edge. After upscaling the color is resized to 1080x1080, the original alpha is
+    resized the same way and the color is divided by the alpha again. Pixels with alpha below 8 stay black.
+    """
     with Image.open(src) as img:
         rgb = img.convert("RGB")
         rgb.load()
-                                                                              
-                                                                        
-                       
+
     src_arr = np.asarray(Image.open(src).convert("RGBA"), dtype=np.float32)
     alpha = src_arr[..., 3:4] / 255.0
     rgb_arr = np.asarray(rgb, dtype=np.float32) * alpha
@@ -118,7 +138,7 @@ def upscale_one(model, scale: int, src: Path, dst: Path, dev: str, tile: int,
     np.clip(out, 0, 255, out=out)
 
     upscaled = Image.fromarray(out.astype(np.uint8), "RGB")
-                                                                                           
+
     rgb_final = np.asarray(
         upscaled.resize((1080, 1080), Image.Resampling.LANCZOS), dtype=np.float32
     )
@@ -133,6 +153,7 @@ def upscale_one(model, scale: int, src: Path, dst: Path, dev: str, tile: int,
 
 
 def main() -> int:
+    """Upscales every *.png of the input folder into the output folder under the same name. Returns 0 also when the folder is empty."""
     ap = argparse.ArgumentParser(description="AI icon upscaling on torch (replaces upscayl)")
     ap.add_argument("--in-dir", required=True, type=Path)
     ap.add_argument("--out-dir", required=True, type=Path)

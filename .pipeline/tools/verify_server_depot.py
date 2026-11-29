@@ -1,4 +1,11 @@
 
+"""Looks into Unity bundles and tells what is in them, to check whether a depot has the data the pipeline needs.
+Prints the size, the number of localization languages, how many ItemDefinition, ItemBlueprint and TechTreeData
+classes there are, and with --deep whether a RecyclerConfig exists (reading all objects is slow).
+
+Usage: python .pipeline/tools/verify_server_depot.py <bundle...> [--deep]
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -16,11 +23,11 @@ WANT = ("ItemDefinition", "ItemBlueprint", "TechTreeData")
 
 
 def probe(path: Path, deep: bool) -> None:
+    """Prints the findings for one bundle."""
     print("=" * 70)
     print(path.name, f"({path.stat().st_size / 2**30:.2f} GiB)")
     env = UnityPy.load(str(path))
 
-                                                                     
     langs: dict[str, int] = {}
     for key in env.container:
         m = LOC_RE.match(key)
@@ -31,7 +38,6 @@ def probe(path: Path, deep: bool) -> None:
         top = sorted(langs.items(), key=lambda x: -x[1])[:5]
         print(f"    {top}")
 
-                                                          
     counts: dict[str, int] = {}
     for obj in env.objects:
         if obj.type.name == "MonoScript":
@@ -69,6 +75,7 @@ def probe(path: Path, deep: bool) -> None:
 
 
 def main() -> int:
+    """Probes each given bundle. A missing file is reported and skipped, the exit code stays 0."""
     for s in (sys.stdout, sys.stderr):
         try:
             s.reconfigure(encoding="utf-8", errors="replace")

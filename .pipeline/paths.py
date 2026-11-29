@@ -1,4 +1,9 @@
 
+"""Where the game files and the repository are. Nothing is hardcoded: every path comes from a flag or an
+environment variable (RUST_GAME_DIR, RUST_ITEMS_BUNDLE, RUST_CONTENT_BUNDLE, RUST_ITEMS_DIR), so the same code
+runs on a local machine and in CI.
+"""
+
 from __future__ import annotations
 
 import os
@@ -19,6 +24,7 @@ def _env(name: str) -> Path | None:
 
 
 def game_dir(explicit: str | None = None) -> Path:
+    """The Rust install root: the explicit value, else RUST_GAME_DIR. Exits with an example when neither is set."""
     if explicit:
         return Path(explicit)
     found = _env(ENV_GAME_DIR)
@@ -31,10 +37,12 @@ def game_dir(explicit: str | None = None) -> Path:
 
 
 def bundles_dir(explicit: str | None = None, game: str | None = None) -> Path:
+    """The folder with the shared asset bundles, Bundles/shared under the game root."""
     return game_dir(explicit or game) / "Bundles" / "shared"
 
 
 def items_bundle(explicit: str | None = None, game: str | None = None) -> Path:
+    """Path of items.preload.bundle: explicit value, else RUST_ITEMS_BUNDLE, else under the game root."""
     if explicit:
         return Path(explicit)
     found = _env(ENV_ITEMS_BUNDLE)
@@ -44,6 +52,7 @@ def items_bundle(explicit: str | None = None, game: str | None = None) -> Path:
 
 
 def content_bundle(explicit: str | None = None, game: str | None = None) -> Path:
+    """Path of content.bundle: explicit value, else RUST_CONTENT_BUNDLE, else under the game root."""
     if explicit:
         return Path(explicit)
     found = _env(ENV_CONTENT_BUNDLE)
@@ -53,6 +62,7 @@ def content_bundle(explicit: str | None = None, game: str | None = None) -> Path
 
 
 def items_dir(explicit: str | None = None) -> Path:
+    """The Bundles/items folder: explicit value, else RUST_ITEMS_DIR, else under the game root."""
     if explicit:
         return Path(explicit)
     found = _env(ENV_ITEMS_DIR)
@@ -73,16 +83,19 @@ def resolve_items_dir(items: str | None = None, game: str | None = None) -> Path
 
 
 def upscayl_bin() -> Path | None:
+    """Path of the Upscayl binary from UPSCAYL_BIN, or None when not set."""
     raw = os.environ.get("UPSCAYL_BIN", "").strip()
     return Path(raw) if raw else None
 
 
 def upscayl_models() -> Path | None:
+    """Folder with the Upscayl models from RUST_ITEMS_PRELOAD_DIR, or None when not set."""
     raw = os.environ.get("RUST_ITEMS_PRELOAD_DIR", "").strip()
     return Path(raw) if raw else None
 
 
 def require_file(path: Path, what: str) -> Path:
+    """Returns the path when it exists, else exits with a message that names what is missing."""
     if not path.exists():
         raise SystemExit(
             f"{what} not found: {path}\n"
@@ -92,6 +105,7 @@ def require_file(path: Path, what: str) -> Path:
 
 
 def add_common_args(parser, *, game: bool = True, items_dir_arg: bool = False) -> None:
+    """Adds the --game-dir and optionally --items-dir flags that most scripts share to an argparse parser."""
     if game:
         parser.add_argument("--game-dir", default=None, help=f"Rust install root ({ENV_GAME_DIR})")
     if items_dir_arg:

@@ -1,4 +1,14 @@
-                      
+
+
+"""Runs the data refresh steps in order: unpack localization, sync items and icons, sync translations,
+extract craft and recycle data, report untranslated items.
+
+Each step is its own script and is started as a subprocess with only the flags that script understands
+(STEP_ARGS). A failed step is reported at the end; a failed localization, icons or translations step stops the
+run, because the later steps read their output.
+
+Usage: python .pipeline/sync_all.py [--only a,b] [--skip c] [--game-dir <Rust root>] [--dry-run]
+"""
 
 from __future__ import annotations
 
@@ -9,7 +19,8 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
-                            
+
+# Step name: (script, description). The dict order is the run order.
 STEPS = {
     "localization": ("extract_localization.py", "unpack the game localization"),
     "icons": ("sync_icons.py", "items and icons"),
@@ -20,9 +31,9 @@ STEPS = {
 }
 STEP_ORDER = list(STEPS)
 
-                                                                          
-                                                                            
-            
+
+# Which flags each script accepts. A flag outside this set is not passed on, because the scripts
+# reject flags they do not know.
 STEP_ARGS: dict[str, set[str]] = {
     "extract_localization.py": {"--game-dir", "--bundle"},
     "extract_crafting.py": {"--game-dir", "--items-bundle", "--content-bundle"},
@@ -34,6 +45,7 @@ STEP_ARGS: dict[str, set[str]] = {
 
 
 def build_cmd(step: str, args: argparse.Namespace) -> list[str]:
+    """The command line for one step: the interpreter, the step script, and every flag from args that the script accepts."""
     script = STEPS[step][0]
     cmd = [sys.executable, str(SCRIPT_DIR / script)]
     allowed = STEP_ARGS.get(script, set())
@@ -62,6 +74,7 @@ def build_cmd(step: str, args: argparse.Namespace) -> list[str]:
 
 
 def main() -> int:
+    """Parses the flags, picks the steps (--only, --skip) and runs them in STEP_ORDER. Returns 1 when any step failed."""
     parser = argparse.ArgumentParser(description="Full refresh of Rust item data from the game folder.")
     parser.add_argument("--only", default=None,
                         help=f"only these steps, comma-separated ({', '.join(STEP_ORDER)})")
@@ -106,7 +119,8 @@ def main() -> int:
             print(f"!! step {step} failed with code {rc}", flush=True)
             failed.append(step)
             if step in ("localization", "icons", "translations"):
-                                                                            
+
+                # The later steps need the output of these three, so continuing would only produce follow-up errors.
                 break
 
     print("\n=== summary ===")

@@ -1,4 +1,18 @@
-                      
+
+
+"""Fills the item names in items.json from the game's own localization, then writes the derived files:
+items.compact.json (names only in en, zh-cn, ru), items.desc.json (descriptions) and missing/<lang>.txt (items the
+game has no text for).
+
+Input: items.json and the folder written by extract_localization.py (<lang>/engine.json, key to text).
+A name is found by trying several spellings of the item's shortname and English name (candidate_keys), because
+the game's keys do not always match the shortname.
+
+Modes: `fill` (default) keeps manual translations of en and ru and only fills gaps; `overwrite` replaces them with
+the in-game text. All other languages always take the in-game text.
+
+Usage: python .pipeline/sync_translations.py [--repo-dir <dir>] [--loc-dir <dir>] [--mode fill|overwrite] [--dry-run]
+"""
 
 from __future__ import annotations
 
@@ -18,18 +32,22 @@ report: dict[str, list] = {}
 
 
 def prog(msg: str) -> None:
+    """Prints progress immediately (flush), so CI logs show it while the script is still running."""
     print(msg, flush=True)
 
 
 def log(section: str, line: str) -> None:
+    """Collects a line under a section name for the final report."""
     report.setdefault(section, []).append(line)
 
 
 def norm_shortname(s: str) -> str:
+    """Shortname in the repository's spelling: dots instead of spaces, lower case."""
     return s.replace("%20", " ").replace(" ", ".").strip().lower()
 
 
 def candidate_keys(shortname: str, en_name: str) -> list[str]:
+    """The localization keys that can hold the name of an item, most likely first, without duplicates."""
     n = norm_shortname(shortname)
     legacy = re.sub(r"\s+", " ", en_name.strip().lower())
     keys = [
@@ -45,6 +63,7 @@ def candidate_keys(shortname: str, en_name: str) -> list[str]:
 
 
 def desc_keys(shortname: str, en_name: str) -> list[str]:
+    """The localization keys that can hold the description of an item, most likely first, without duplicates."""
     n = norm_shortname(shortname)
     legacy = re.sub(r"\s+", " ", en_name.strip().lower())
     keys = [
@@ -60,6 +79,7 @@ def desc_keys(shortname: str, en_name: str) -> list[str]:
 
 
 def load_lang(loc_dir: Path, lang: str) -> dict[str, str]:
+    """The key to text table of one language (engine.json). Empty when the language has no file; blank texts are dropped."""
     path = loc_dir / lang / "engine.json"
     if not path.is_file():
         return {}
@@ -68,11 +88,15 @@ def load_lang(loc_dir: Path, lang: str) -> dict[str, str]:
 
 
 def dump_json(items: list[dict], path: Path) -> None:
+    """Writes the JSON with CRLF line endings and no ASCII escaping, the format the repository files already use."""
     text = json.dumps(items, ensure_ascii=False, indent=2).replace("\n", "\r\n")
     path.write_bytes(text.encode("utf-8"))
 
 
 def main() -> int:
+    """Updates the names of every item in every language, writes the three derived files and the missing/ lists.
+    Returns 1 when items.json or a localization is missing.
+    """
     parser = argparse.ArgumentParser(description="Sync translations into items.json and items.compact.json")
     parser.add_argument("--repo-dir", type=Path, default=DEFAULT_REPO_DIR)
     parser.add_argument("--loc-dir", type=Path, default=DEFAULT_LOC_DIR)
@@ -99,6 +123,7 @@ def main() -> int:
     items: list[dict] = json.loads(json_path.read_text(encoding="utf-8"))
     prog(f"Items in items.json: {len(items)}")
 
+    # These localization folders are not about items.
     skip = {"editor", "ui"}
     if args.langs is None:
         langs = [p.name for p in sorted(args.loc_dir.iterdir())
@@ -155,13 +180,16 @@ def main() -> int:
 
             current = name.get(lang, "")
             is_new = not current.strip()
+            # A Russian name equal to the English one is a placeholder from an earlier fill, not a real translation.
             is_placeholder = lang == "ru" and current.strip() == en_name.strip()
 
             if lang in ("en", "ru"):
-                                                                                    
+
+                # en and ru may carry manual corrections, so `fill` only touches empty or placeholder names.
                 should = (is_new or is_placeholder) if args.mode == "fill" else True
             else:
-                                                                                      
+
+                # Other languages have no manual edits, the game text is the source.
                 should = True
 
             if not should:

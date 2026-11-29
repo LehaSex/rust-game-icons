@@ -1,4 +1,15 @@
-                      
+
+
+"""Builds items.recycle.json: what each item gives back in a recycler, per recycler type.
+
+Two game bundles are read with UnityPy. items.preload.bundle holds the item definitions and their blueprints
+(ingredients, scrap value). content.bundle holds the RecyclerConfig with the efficiency and duration of each
+recycler. For every item the yield is computed as: ingredient amount * efficiency / amount crafted. The whole
+part is guaranteed, the fraction is stored as `chance` for one extra unit. Scrap is not an ingredient result but
+scaled from the blueprint's scrapFromRecycle.
+
+Usage: python .pipeline/extract_recycle.py --game-dir <Rust root> [--out items.recycle.json]
+"""
 
 import argparse
 import json
@@ -22,15 +33,21 @@ except ImportError:
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUT = SCRIPT_DIR.parent / "items.recycle.json"
 
-                                                      
+
+# RecyclerConfig.recyclerType as stored in the game: 0 green monument recycler, 1 safe zone recycler,
+# 2 red power plant recycler.
 RATE_BY_TYPE = {0: "monument", 1: "safe_zone", 2: "power_plant"}
 
 
 def normalize_name(s: str) -> str:
+    """Item shortnames in the bundle can contain %20 or spaces; the published shortnames use dots."""
     return s.replace("%20", " ").replace(" ", ".").strip()
 
 
 def pptr_name(af_by_cab, defs_by_path, src_af, pptr):
+    """Resolves a Unity object reference (file id + path id) to the shortname of the item it points to, or None.
+    File id 0 means the same bundle file; other ids index the externals of the source file.
+    """
     fid = pptr["m_FileID"]
     if fid == 0:
         t = defs_by_path.get(pptr["m_PathID"])
@@ -44,11 +61,13 @@ def pptr_name(af_by_cab, defs_by_path, src_af, pptr):
 
 
 def round_val(v):
+    """Rounds to 2 decimals and returns an int when the value is whole, so the JSON shows 5 and not 5.0."""
     v = round(v, 2)
     return int(v) if v == int(v) else v
 
 
 def main() -> int:
+    """Reads both bundles, computes the yields per recycler and writes the JSON. Items without any yield are stored as {"recyclable": false}."""
     parser = argparse.ArgumentParser(description="Extract Rust item recycling data to items.recycle.json.")
     parser.add_argument("--game-dir", default=None,
                         help=f"Rust install root ({ENV_GAME_DIR})")
@@ -62,7 +81,8 @@ def main() -> int:
     items_path = require_file(items_bundle(args.items_bundle, args.game_dir), "items.preload.bundle")
     content_path = require_file(content_bundle(args.content_bundle, args.game_dir), "content.bundle")
 
-                                                           
+    # Pass 1, items bundle: item definitions (objects with a shortname) and blueprints, both keyed by the
+    # GameObject they hang on.
     env = UnityPy.load(str(items_path))
     defs_by_path = {}
     short_by_go = {}
@@ -91,7 +111,7 @@ def main() -> int:
     tree_by_short = {t["shortname"]: t for t in defs_by_path.values()}
     print(f"ItemDefinition: {len(defs_by_path)}, ItemBlueprint: {len(bp_by_go)}")
 
-                                            
+    # Pass 2, content bundle: the recycler efficiency and duration per recycler type.
     env2 = UnityPy.load(str(content_path))
     type_configs = {}
     for obj in env2.objects:
@@ -116,8 +136,9 @@ def main() -> int:
             continue
         rates[rate] = {"efficiency": round(float(cfg["efficiency"]), 4),
                        "duration": round(float(cfg["duration"]), 4)}
+        # The monument recycler gets a second, powered tier once the power grid reaches a stage.
         if rate == "monument":
-                                                           
+
             rates["monument_powered"] = {
                 "efficiency": round(float(cfg["powergridEfficiency"]), 4),
                 "duration": round(float(cfg["powergridDuration"]), 4),
@@ -128,7 +149,8 @@ def main() -> int:
             rates[rate]["requires_powergrid_stage"] = int(cfg["requiredPowergridStageToUse"])
     print(f"recycler rates: {', '.join(f'{k} {int(v['efficiency'] * 100)}%' for k, v in rates.items())}")
 
-                           
+    # Finds the blueprint of an item. Redirect items (isRedirectOf) use the blueprint of the item they redirect to,
+    # followed at most 5 levels deep to stop a loop.
     def resolve_bp(sn, depth=0):
         if depth > 5:
             return None
@@ -156,7 +178,8 @@ def main() -> int:
                 ing_sn = pptr_name(af_by_cab, defs_by_path, items_af, ing["itemDef"])
                 if ing_sn and float(ing["amount"]) > 0:
                     ingredients.append((ing_sn, float(ing["amount"])))
-                                                                                  
+
+        # Scrap is handled separately through scrapFromRecycle, so it is not a normal output.
         make = [(s, a) for s, a in ingredients if s != "scrap"]
         if not make and scrap_base <= 0:
             items[sn] = {"recyclable": False}
