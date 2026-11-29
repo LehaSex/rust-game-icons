@@ -16,8 +16,10 @@ needs, how the Steam login works — is `SETUP.md` at the repository root.
     pipeline.yml         # gate -> fetch -> parse -> Kaggle -> validate -> PR
   .pipeline/
     paths.py             # shared path resolution
-    extract_*.py         # game bundle readers
+    sync_all.py          # runs the steps below in order
+    extract_*.py         # game bundle readers (localization, crafting, recycling)
     sync_*.py            # icon and translation sync
+    reconcile.py         # renames and retired items, shared by sync and stage_delta
     find_untranslated.py # missing-translation report
     kernel/              # Kaggle kernel: delta upscaling
     scripts/             # CI steps: gate, delta, kernel, dispatch, merge, PR
