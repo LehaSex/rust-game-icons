@@ -631,7 +631,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 20,
+        "amount": 16,
         "item": "blueprintpage"
       }
     ],
@@ -672,7 +672,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 20,
+        "amount": 16,
         "item": "blueprintpage"
       }
     ],
@@ -771,7 +771,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 13,
         "item": "blueprintfragment"
       }
     ],
@@ -816,7 +816,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 11,
         "item": "blueprintpage"
       }
     ],
@@ -857,7 +857,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 11,
         "item": "blueprintpage"
       }
     ],
@@ -898,7 +898,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 17,
+        "amount": 12,
         "item": "blueprintpage"
       }
     ],
@@ -1119,7 +1119,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 22,
+        "amount": 21,
         "item": "blueprintpage"
       }
     ],
@@ -1160,7 +1160,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 22,
+        "amount": 21,
         "item": "blueprintpage"
       }
     ],
@@ -1232,7 +1232,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 22,
+        "amount": 21,
         "item": "blueprintpage"
       }
     ],
@@ -1353,7 +1353,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -1398,7 +1398,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -1439,7 +1439,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -1498,7 +1498,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -1693,7 +1693,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -2225,7 +2225,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 18,
+        "amount": 19,
         "item": "blueprintfragment"
       }
     ],
@@ -2334,7 +2334,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -2379,7 +2379,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -2420,7 +2420,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -2461,7 +2461,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -2506,7 +2506,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -2551,7 +2551,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 9,
         "item": "blueprintpage"
       }
     ],
@@ -2819,7 +2819,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 2,
         "item": "blueprintpage"
       }
     ],
@@ -2891,7 +2891,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -2932,7 +2932,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -3140,7 +3140,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -3349,7 +3349,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 9,
         "item": "blueprintpage"
       }
     ],
@@ -3794,7 +3794,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 10,
         "item": "blueprintfragment"
       }
     ],
@@ -4119,20 +4119,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -4371,7 +4361,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -4412,7 +4402,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -4903,7 +4893,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -4940,7 +4930,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 1,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -5441,7 +5431,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -5482,7 +5472,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -5541,7 +5531,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -5578,7 +5568,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -5615,7 +5605,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -5803,7 +5793,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 9,
         "item": "blueprintpage"
       }
     ],
@@ -5844,7 +5834,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -5881,7 +5871,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -5926,7 +5916,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 18,
+        "amount": 16,
         "item": "blueprintpage"
       }
     ],
@@ -5971,7 +5961,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -6039,7 +6029,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -6125,7 +6115,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -6481,7 +6471,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -6633,7 +6623,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 10,
         "item": "blueprintfragment"
       }
     ],
@@ -7062,7 +7052,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 5,
         "item": "blueprintpage"
       }
     ],
@@ -7099,7 +7089,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 5,
         "item": "blueprintpage"
       }
     ],
@@ -7163,7 +7153,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -7200,7 +7190,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -7422,7 +7412,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 2,
         "item": "blueprintpage"
       }
     ],
@@ -8074,7 +8064,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 15,
         "item": "blueprintfragment"
       }
     ],
@@ -8239,7 +8229,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 8,
         "item": "blueprintpage"
       }
     ],
@@ -8342,7 +8332,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -8379,7 +8369,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -8416,7 +8406,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -8759,20 +8749,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -8800,20 +8780,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -8841,20 +8811,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -8878,20 +8838,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -9597,6 +9547,33 @@
     "stack_size": 1,
     "time": 15
   },
+  "door.double.hinged.metal.founders": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": true,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 200,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "door.double.hinged.metal",
+    "stack_size": 1,
+    "time": 15
+  },
   "door.double.hinged.toptier": {
     "additional_unlocks": [],
     "amount": 1,
@@ -9743,6 +9720,33 @@
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
+    "stack_size": 1,
+    "time": 15
+  },
+  "door.hinged.metal.founders": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": true,
+    "despawn": 2400,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 150,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "door.hinged.metal",
     "stack_size": 1,
     "time": 15
   },
@@ -9955,7 +9959,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 16,
         "item": "blueprintfragment"
       }
     ],
@@ -9992,7 +9996,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -10282,7 +10286,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -10360,7 +10364,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 17,
+        "amount": 18,
         "item": "blueprintfragment"
       }
     ],
@@ -10401,7 +10405,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 10,
         "item": "blueprintfragment"
       }
     ],
@@ -10438,7 +10442,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -10475,7 +10479,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -10539,7 +10543,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -10630,7 +10634,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -10667,7 +10671,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -10704,7 +10708,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -10768,7 +10772,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -10863,7 +10867,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -10904,7 +10908,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -11017,7 +11021,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -11054,7 +11058,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -11091,7 +11095,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -11128,7 +11132,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -11173,7 +11177,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -11210,7 +11214,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -11247,7 +11251,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -11284,7 +11288,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -11325,7 +11329,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -11434,7 +11438,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 2,
         "item": "blueprintfragment"
       }
     ],
@@ -11562,7 +11566,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -11667,7 +11671,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -11704,7 +11708,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -11772,7 +11776,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -11809,7 +11813,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -11846,7 +11850,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -11883,7 +11887,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -11928,7 +11932,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 18,
+        "amount": 12,
         "item": "blueprintfragment"
       }
     ],
@@ -11973,7 +11977,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 17,
         "item": "blueprintfragment"
       }
     ],
@@ -13122,7 +13126,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -13167,7 +13171,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -13208,7 +13212,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -13321,7 +13325,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -13407,7 +13411,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -13575,7 +13579,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -13612,7 +13616,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -14053,7 +14057,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 13,
         "item": "blueprintfragment"
       }
     ],
@@ -14368,20 +14372,10 @@
     "needs_steam_item": false,
     "rarity": "Common",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintfragment"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 20,
-    "research_workbench": "workbench1",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -14568,7 +14562,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 7,
         "item": "blueprintpage"
       }
     ],
@@ -14791,7 +14785,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 11,
         "item": "blueprintpage"
       }
     ],
@@ -14865,20 +14859,10 @@
     "needs_steam_item": false,
     "rarity": "Rare",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 100,
-    "research_workbench": "workbench3",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 10,
     "skin_of": null,
@@ -14941,7 +14925,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -15035,7 +15019,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 16,
+        "amount": 17,
         "item": "blueprintfragment"
       }
     ],
@@ -15612,7 +15596,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 16,
         "item": "blueprintfragment"
       }
     ],
@@ -15694,7 +15678,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -15735,7 +15719,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -15776,7 +15760,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -15817,7 +15801,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 17,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -16155,7 +16139,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -16219,7 +16203,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -16540,7 +16524,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 1,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -16577,7 +16561,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -16636,7 +16620,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -16913,7 +16897,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -17167,7 +17151,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 1,
         "item": "blueprintfragment"
       }
     ],
@@ -18044,7 +18028,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -18085,7 +18069,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -18126,7 +18110,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -18417,7 +18401,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -18458,7 +18442,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 16,
+        "amount": 10,
         "item": "blueprintfragment"
       }
     ],
@@ -18557,7 +18541,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -18772,7 +18756,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -19141,7 +19125,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 2,
         "item": "blueprintpage"
       }
     ],
@@ -19248,7 +19232,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -19285,7 +19269,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -19326,7 +19310,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 17,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -19460,7 +19444,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -19840,7 +19824,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -19881,7 +19865,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -20176,7 +20160,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -21480,6 +21464,33 @@
     "stack_size": 10,
     "time": 15
   },
+  "lock.code.cobalt": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 100,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": "hazmatsuit.pilot",
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "lock.code",
+    "stack_size": 10,
+    "time": 15
+  },
   "lock.key": {
     "additional_unlocks": [],
     "amount": 1,
@@ -21536,7 +21547,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintpage"
       }
     ],
@@ -21604,7 +21615,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 1,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -21942,7 +21953,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -22037,7 +22048,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -22460,7 +22471,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -22766,7 +22777,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintpage"
       }
     ],
@@ -22799,20 +22810,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench2",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 2,
     "skin_of": null,
@@ -22840,20 +22841,10 @@
     "needs_steam_item": false,
     "rarity": "Rare",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 100,
-    "research_workbench": "workbench3",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 5,
     "skin_of": null,
@@ -22881,20 +22872,10 @@
     "needs_steam_item": false,
     "rarity": "Rare",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 100,
-    "research_workbench": "workbench3",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 10,
     "skin_of": null,
@@ -23117,7 +23098,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -23348,7 +23329,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -23447,7 +23428,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -23488,7 +23469,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 19,
+        "amount": 15,
         "item": "blueprintpage"
       }
     ],
@@ -23863,7 +23844,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 7,
         "item": "blueprintpage"
       }
     ],
@@ -24191,7 +24172,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -24360,7 +24341,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -24469,7 +24450,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -24688,7 +24669,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 1,
         "item": "blueprintfragment"
       }
     ],
@@ -25482,7 +25463,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 11,
         "item": "blueprintpage"
       }
     ],
@@ -25527,7 +25508,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 14,
         "item": "blueprintfragment"
       }
     ],
@@ -25671,7 +25652,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -25708,7 +25689,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -25745,7 +25726,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -25856,7 +25837,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -25928,7 +25909,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -26119,7 +26100,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -26179,20 +26160,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench2",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 1,
     "skin_of": null,
@@ -26259,7 +26230,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 16,
         "item": "blueprintfragment"
       }
     ],
@@ -26940,7 +26911,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -27042,7 +27013,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 13,
         "item": "blueprintpage"
       }
     ],
@@ -27079,7 +27050,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -27793,7 +27764,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 19,
+        "amount": 17,
         "item": "blueprintpage"
       }
     ],
@@ -27914,7 +27885,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -27959,7 +27930,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -28049,7 +28020,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 5,
         "item": "blueprintpage"
       }
     ],
@@ -28082,20 +28053,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench3",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 5,
     "skin_of": null,
@@ -28158,7 +28119,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 21,
+        "amount": 20,
         "item": "blueprintpage"
       }
     ],
@@ -28455,7 +28416,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -28712,7 +28673,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -28780,7 +28741,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -28848,7 +28809,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -29529,21 +29490,21 @@
     "additional_unlocks": [],
     "amount": 1,
     "craft_workbench": null,
-    "craftable": false,
+    "craftable": true,
     "default_blueprint": false,
     "despawn": 300,
     "force_time": false,
     "ingredients": [
       {
-        "amount": 500,
-        "item": "wood"
+        "amount": 200,
+        "item": "stones"
       },
       {
         "amount": 100,
-        "item": "metal.fragments"
+        "item": "wood"
       }
     ],
-    "needs_steam_item": false,
+    "needs_steam_item": true,
     "rarity": "None",
     "require_unlocked_item": null,
     "research_blueprints": [],
@@ -30050,20 +30011,10 @@
     "needs_steam_item": false,
     "rarity": "Uncommon",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintbook"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 40,
-    "research_workbench": "workbench3",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -30157,7 +30108,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -30194,7 +30145,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -30231,7 +30182,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 1,
+        "amount": 3,
         "item": "blueprintfragment"
       }
     ],
@@ -30276,7 +30227,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 7,
         "item": "blueprintpage"
       }
     ],
@@ -30317,7 +30268,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 14,
         "item": "blueprintfragment"
       }
     ],
@@ -30397,7 +30348,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintpage"
       }
     ],
@@ -30574,7 +30525,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -30683,7 +30634,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -31436,7 +31387,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -31473,7 +31424,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -31622,7 +31573,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 2,
         "item": "blueprintpage"
       }
     ],
@@ -32271,7 +32222,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 9,
         "item": "blueprintpage"
       }
     ],
@@ -32414,17 +32365,17 @@
     "research_blueprints": [
       {
         "amount": 1,
-        "item": "blueprintfragment"
+        "item": "blueprintpage"
       }
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 1,
-        "item": "blueprintfragment"
+        "amount": 3,
+        "item": "blueprintpage"
       }
     ],
     "research_scrap": 20,
-    "research_workbench": "workbench1",
+    "research_workbench": "workbench2",
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -32482,7 +32433,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 11,
         "item": "blueprintfragment"
       }
     ],
@@ -32523,7 +32474,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 14,
         "item": "blueprintfragment"
       }
     ],
@@ -32568,7 +32519,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 16,
+        "amount": 18,
         "item": "blueprintpage"
       }
     ],
@@ -32662,7 +32613,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 16,
+        "amount": 18,
         "item": "blueprintpage"
       }
     ],
@@ -33093,7 +33044,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -33130,7 +33081,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -33167,7 +33118,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -33293,7 +33244,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -33330,7 +33281,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -33677,7 +33628,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -33873,7 +33824,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -34003,7 +33954,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -34075,7 +34026,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 23,
+        "amount": 4,
         "item": "blueprintpage"
       }
     ],
@@ -34500,20 +34451,10 @@
     "needs_steam_item": false,
     "rarity": "None",
     "require_unlocked_item": null,
-    "research_blueprints": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
-    "research_blueprints_techtree": [
-      {
-        "amount": 1,
-        "item": "blueprintpage"
-      }
-    ],
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
     "research_scrap": 300,
-    "research_workbench": "workbench2",
+    "research_workbench": null,
     "researchable": true,
     "scrap_from_recycle": 0,
     "skin_of": null,
@@ -34598,7 +34539,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 14,
+        "amount": 15,
         "item": "blueprintfragment"
       }
     ],
@@ -34635,7 +34576,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -34711,7 +34652,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -34785,6 +34726,47 @@
     "stack_size": 20,
     "time": 1.0
   },
+  "tattoochair": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": "workbench1",
+    "craftable": true,
+    "default_blueprint": false,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 50,
+        "item": "wood"
+      },
+      {
+        "amount": 75,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "Common",
+    "require_unlocked_item": null,
+    "research_blueprints": [
+      {
+        "amount": 1,
+        "item": "blueprintfragment"
+      }
+    ],
+    "research_blueprints_techtree": [
+      {
+        "amount": 10,
+        "item": "blueprintfragment"
+      }
+    ],
+    "research_scrap": 20,
+    "research_workbench": "workbench1",
+    "researchable": true,
+    "scrap_from_recycle": 0,
+    "skin_of": null,
+    "stack_size": 5,
+    "time": 15
+  },
   "techparts": {
     "additional_unlocks": [],
     "amount": 1,
@@ -34849,7 +34831,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -34871,7 +34853,7 @@
     "force_time": false,
     "ingredients": [
       {
-        "amount": 40,
+        "amount": 60,
         "item": "explosives"
       }
     ],
@@ -34921,7 +34903,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -34958,7 +34940,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -35184,7 +35166,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -35374,7 +35356,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 2,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -35411,7 +35393,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -35705,7 +35687,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -35742,7 +35724,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -35779,7 +35761,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -35847,7 +35829,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -36015,7 +35997,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -36056,7 +36038,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -36097,7 +36079,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -36138,7 +36120,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 9,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -36183,7 +36165,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -36224,7 +36206,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 10,
+        "amount": 8,
         "item": "blueprintfragment"
       }
     ],
@@ -36265,7 +36247,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -36306,7 +36288,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -36347,7 +36329,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -36606,6 +36588,41 @@
     "stack_size": 10,
     "time": 0
   },
+  "vest.metal.cobalt": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": "workbench3",
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 3600,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 50,
+        "item": "leather"
+      },
+      {
+        "amount": 18,
+        "item": "metal.refined"
+      },
+      {
+        "amount": 8,
+        "item": "sewingkit"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "metal.plate.torso",
+    "stack_size": 1,
+    "time": 35
+  },
   "wagon": {
     "additional_unlocks": [],
     "amount": 1,
@@ -36689,7 +36706,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 3,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -36726,7 +36743,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 4,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -36763,7 +36780,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -36889,7 +36906,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 12,
+        "amount": 10,
         "item": "blueprintpage"
       }
     ],
@@ -37037,7 +37054,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintfragment"
       }
     ],
@@ -37078,7 +37095,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 6,
         "item": "blueprintpage"
       }
     ],
@@ -37362,7 +37379,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 8,
+        "amount": 7,
         "item": "blueprintfragment"
       }
     ],
@@ -37463,7 +37480,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintpage"
       }
     ],
@@ -37723,7 +37740,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 7,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -37786,7 +37803,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 6,
+        "amount": 5,
         "item": "blueprintfragment"
       }
     ],
@@ -37831,7 +37848,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 9,
         "item": "blueprintfragment"
       }
     ],
@@ -37876,7 +37893,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 5,
+        "amount": 4,
         "item": "blueprintfragment"
       }
     ],
@@ -38027,7 +38044,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 10,
         "item": "blueprintfragment"
       }
     ],
@@ -38118,7 +38135,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 20,
+        "amount": 19,
         "item": "blueprintpage"
       }
     ],
@@ -38155,7 +38172,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 12,
         "item": "blueprintfragment"
       }
     ],
@@ -38192,7 +38209,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 21,
+        "amount": 19,
         "item": "blueprintpage"
       }
     ],
@@ -38233,7 +38250,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 20,
+        "amount": 19,
         "item": "blueprintpage"
       }
     ],
@@ -38311,7 +38328,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 14,
         "item": "blueprintpage"
       }
     ],
@@ -38348,7 +38365,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 15,
+        "amount": 14,
         "item": "blueprintpage"
       }
     ],
@@ -38385,7 +38402,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 14,
         "item": "blueprintpage"
       }
     ],
@@ -38476,7 +38493,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 11,
+        "amount": 10,
         "item": "blueprintbook"
       }
     ],
@@ -38513,7 +38530,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 13,
+        "amount": 12,
         "item": "blueprintfragment"
       }
     ],
@@ -38554,7 +38571,7 @@
     ],
     "research_blueprints_techtree": [
       {
-        "amount": 21,
+        "amount": 14,
         "item": "blueprintpage"
       }
     ],

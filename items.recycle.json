@@ -10533,6 +10533,36 @@
       "recyclable": true,
       "scrap": null
     },
+    "door.double.hinged.metal.founders": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 100,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 120,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 150,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 80,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "door.double.hinged.toptier": {
       "outputs": {
         "monument": [
@@ -10676,6 +10706,37 @@
       "scrap": null
     },
     "door.hinged.metal": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 75,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 90,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 112,
+            "chance": 0.5,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 60,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
+    "door.hinged.metal.founders": {
       "outputs": {
         "monument": [
           {
@@ -25198,6 +25259,36 @@
       "recyclable": true,
       "scrap": null
     },
+    "lock.code.cobalt": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 50,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 60,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 75,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 40,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "lock.key": {
       "outputs": {
         "monument": [
@@ -34561,42 +34652,42 @@
       "outputs": {
         "monument": [
           {
-            "amount": 250,
-            "item": "wood"
+            "amount": 100,
+            "item": "stones"
           },
           {
             "amount": 50,
-            "item": "metal.fragments"
+            "item": "wood"
           }
         ],
         "monument_powered": [
           {
-            "amount": 300,
-            "item": "wood"
+            "amount": 120,
+            "item": "stones"
           },
           {
             "amount": 60,
-            "item": "metal.fragments"
+            "item": "wood"
           }
         ],
         "power_plant": [
           {
-            "amount": 375,
-            "item": "wood"
+            "amount": 150,
+            "item": "stones"
           },
           {
             "amount": 75,
-            "item": "metal.fragments"
+            "item": "wood"
           }
         ],
         "safe_zone": [
           {
-            "amount": 200,
-            "item": "wood"
+            "amount": 80,
+            "item": "stones"
           },
           {
             "amount": 40,
-            "item": "metal.fragments"
+            "item": "wood"
           }
         ]
       },
@@ -40727,6 +40818,55 @@
       "recyclable": true,
       "scrap": null
     },
+    "tattoochair": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 25,
+            "item": "wood"
+          },
+          {
+            "amount": 37,
+            "chance": 0.5,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 30,
+            "item": "wood"
+          },
+          {
+            "amount": 45,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 37,
+            "chance": 0.5,
+            "item": "wood"
+          },
+          {
+            "amount": 56,
+            "chance": 0.25,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 20,
+            "item": "wood"
+          },
+          {
+            "amount": 30,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "techparts": {
       "outputs": {
         "monument": [
@@ -40836,25 +40976,25 @@
       "outputs": {
         "monument": [
           {
-            "amount": 20,
+            "amount": 30,
             "item": "explosives"
           }
         ],
         "monument_powered": [
           {
-            "amount": 24,
+            "amount": 36,
             "item": "explosives"
           }
         ],
         "power_plant": [
           {
-            "amount": 30,
+            "amount": 45,
             "item": "explosives"
           }
         ],
         "safe_zone": [
           {
-            "amount": 16,
+            "amount": 24,
             "item": "explosives"
           }
         ]
@@ -43116,6 +43256,74 @@
     },
     "venom.snake": {
       "recyclable": false
+    },
+    "vest.metal.cobalt": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 25,
+            "item": "leather"
+          },
+          {
+            "amount": 9,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 4,
+            "item": "sewingkit"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 30,
+            "item": "leather"
+          },
+          {
+            "amount": 10,
+            "chance": 0.8,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 4,
+            "chance": 0.8,
+            "item": "sewingkit"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 37,
+            "chance": 0.5,
+            "item": "leather"
+          },
+          {
+            "amount": 13,
+            "chance": 0.5,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 6,
+            "item": "sewingkit"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 20,
+            "item": "leather"
+          },
+          {
+            "amount": 7,
+            "chance": 0.2,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 3,
+            "chance": 0.2,
+            "item": "sewingkit"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
     },
     "wagon": {
       "outputs": {
