@@ -2805,7 +2805,7 @@
     "name": {
       "en": "Thruster Module",
       "zh-cn": "推进器模块",
-      "ru": "Thruster Module"
+      "ru": "Модуль маневрового двигателя"
     },
     "category": "components"
   },
@@ -3515,7 +3515,7 @@
     "name": {
       "en": "Flight Control Codelock",
       "zh-cn": "航天密码锁",
-      "ru": "Flight Control Codelock"
+      "ru": "Кодовый замок управления полётом"
     },
     "category": "construction"
   },
@@ -3555,7 +3555,7 @@
     "name": {
       "en": "High External Legacy Wall",
       "zh-cn": "传统木头高墙",
-      "ru": "High External Legacy Wall"
+      "ru": "Высокая внешняя стена Legacy"
     },
     "category": "construction"
   },
@@ -3625,7 +3625,7 @@
     "name": {
       "en": "Animal Fence",
       "zh-cn": "动物围栏",
-      "ru": "Animal Fence"
+      "ru": "Забор для загона"
     },
     "category": "construction"
   },
@@ -3635,7 +3635,7 @@
     "name": {
       "en": "Animal Fence Gate",
       "zh-cn": "动物围栏门",
-      "ru": "Animal Fence Gate"
+      "ru": "Ворота для загона"
     },
     "category": "construction"
   },
@@ -6255,7 +6255,7 @@
     "name": {
       "en": "Milk",
       "zh-cn": "牛奶",
-      "ru": "Milk"
+      "ru": "Молоко"
     },
     "category": "food"
   },
@@ -6265,7 +6265,7 @@
     "name": {
       "en": "Raw Mutton",
       "zh-cn": "生羊肉",
-      "ru": "Raw Mutton"
+      "ru": "Сырая баранина"
     },
     "category": "food"
   },
@@ -6275,7 +6275,7 @@
     "name": {
       "en": "Cooked Mutton",
       "zh-cn": "烤熟的羊肉",
-      "ru": "Cooked Mutton"
+      "ru": "Жареная баранина"
     },
     "category": "food"
   },
@@ -6285,7 +6285,7 @@
     "name": {
       "en": "Spoiled Mutton",
       "zh-cn": "变质的羊肉",
-      "ru": "Spoiled Mutton"
+      "ru": "Испорченная баранина"
     },
     "category": "food"
   },
@@ -6315,7 +6315,7 @@
     "name": {
       "en": "Rich Apple Pie",
       "zh-cn": "丰盛苹果派",
-      "ru": "Rich Apple Pie"
+      "ru": "Сливочный яблочный пирог"
     },
     "category": "food"
   },
@@ -6325,7 +6325,7 @@
     "name": {
       "en": "Rich Bear Pie",
       "zh-cn": "丰盛熊肉派",
-      "ru": "Rich Bear Pie"
+      "ru": "Богатый Медвежий Пирог"
     },
     "category": "food"
   },
@@ -6335,7 +6335,7 @@
     "name": {
       "en": "Beef Pie",
       "zh-cn": "牛肉派",
-      "ru": "Beef Pie"
+      "ru": "Пирог с говядиной"
     },
     "category": "food"
   },
@@ -6345,7 +6345,7 @@
     "name": {
       "en": "Rich Beef Pie",
       "zh-cn": "丰盛牛肉派",
-      "ru": "Rich Beef Pie"
+      "ru": "Пирог с говядиной со сливками"
     },
     "category": "food"
   },
@@ -6355,7 +6355,7 @@
     "name": {
       "en": "Rich Big Cat Pie",
       "zh-cn": "丰盛猫科动物派",
-      "ru": "Rich Big Cat Pie"
+      "ru": "Пирог из дикой кошки со сливками"
     },
     "category": "food"
   },
@@ -6365,7 +6365,7 @@
     "name": {
       "en": "Rich Chicken Pie",
       "zh-cn": "丰盛鸡肉派",
-      "ru": "Rich Chicken Pie"
+      "ru": "Куриный пирог со сливками"
     },
     "category": "food"
   },
@@ -6375,7 +6375,7 @@
     "name": {
       "en": "Rich Fish Pie",
       "zh-cn": "丰盛鱼肉派",
-      "ru": "Rich Fish Pie"
+      "ru": "Сливочный рыбный пирог"
     },
     "category": "food"
   },
@@ -6385,7 +6385,7 @@
     "name": {
       "en": "Rich Hunters Pie",
       "zh-cn": "丰盛猎人派",
-      "ru": "Rich Hunters Pie"
+      "ru": "Охотничий пирог со сливками"
     },
     "category": "food"
   },
@@ -6395,7 +6395,7 @@
     "name": {
       "en": "Shepherds Pie",
       "zh-cn": "牧羊人派",
-      "ru": "Shepherds Pie"
+      "ru": "Пастуший пирог"
     },
     "category": "food"
   },
@@ -6405,7 +6405,7 @@
     "name": {
       "en": "Rich Shepherds Pie",
       "zh-cn": "丰盛牧羊人派",
-      "ru": "Rich Shepherds Pie"
+      "ru": "Пастуший пирог со сливками"
     },
     "category": "food"
   },
@@ -6415,7 +6415,7 @@
     "name": {
       "en": "Rich Pork Pie",
       "zh-cn": "丰盛猪肉派",
-      "ru": "Rich Pork Pie"
+      "ru": "Пирог со свининой и сливками"
     },
     "category": "food"
   },
@@ -6425,7 +6425,7 @@
     "name": {
       "en": "Rich Pumpkin Pie",
       "zh-cn": "丰盛南瓜派",
-      "ru": "Rich Pumpkin Pie"
+      "ru": "Тыквенный пирог со сливками"
     },
     "category": "food"
   },
@@ -6535,7 +6535,7 @@
     "name": {
       "en": "Skimmed Milk",
       "zh-cn": "脱脂牛奶",
-      "ru": "Skimmed Milk"
+      "ru": "Обезжиренное молоко"
     },
     "category": "food"
   },
@@ -9675,7 +9675,7 @@
     "name": {
       "en": "Stone Sculpture",
       "zh-cn": "石雕",
-      "ru": "Stone Sculpture"
+      "ru": "Каменная скульптура"
     },
     "category": "items"
   },
@@ -9755,7 +9755,7 @@
     "name": {
       "en": "Flooring",
       "zh-cn": "地板",
-      "ru": "Flooring"
+      "ru": "Напольное покрытие"
     },
     "category": "items"
   },
@@ -11225,7 +11225,7 @@
     "name": {
       "en": "Wool",
       "zh-cn": "羊毛",
-      "ru": "Wool"
+      "ru": "Шерсть"
     },
     "category": "resources"
   },
@@ -11755,7 +11755,7 @@
     "name": {
       "en": "Wallpaper",
       "zh-cn": "壁纸",
-      "ru": "Wallpaper"
+      "ru": "Обои"
     },
     "category": "tools"
   },
@@ -12815,7 +12815,7 @@
     "name": {
       "en": "Crystal Assault Rifle Diamond",
       "zh-cn": "水晶突击步枪 - 钻石",
-      "ru": "Crystal Assault Rifle Diamond"
+      "ru": "Кристальная Штурмовая винтовка Бриллиант"
     },
     "category": "weapons"
   },
@@ -12825,7 +12825,7 @@
     "name": {
       "en": "Crystal Assault Rifle Sapphire",
       "zh-cn": "水晶突击步枪 - 蓝宝石",
-      "ru": "Crystal Assault Rifle Sapphire"
+      "ru": "Кристальный штурмовой автомат — Сапфир"
     },
     "category": "weapons"
   },
@@ -12835,7 +12835,7 @@
     "name": {
       "en": "Crystal Assault Rifle Emerald",
       "zh-cn": "水晶突击步枪 - 绿宝石",
-      "ru": "Crystal Assault Rifle Emerald"
+      "ru": "Кристальный штурмовой автомат — Изумруд"
     },
     "category": "weapons"
   },
@@ -12845,7 +12845,7 @@
     "name": {
       "en": "Crystal Assault Rifle Pink Diamond",
       "zh-cn": "水晶突击步枪 - 粉钻",
-      "ru": "Crystal Assault Rifle Pink Diamond"
+      "ru": "Кристальный штурмовой автомат — Розовый алмаз"
     },
     "category": "weapons"
   },
@@ -12855,7 +12855,7 @@
     "name": {
       "en": "Crystal Assault Rifle Ruby",
       "zh-cn": "水晶突击步枪 - 红宝石",
-      "ru": "Crystal Assault Rifle Ruby"
+      "ru": "Кристальный штурмовой автомат — Рубин"
     },
     "category": "weapons"
   },
@@ -12885,7 +12885,7 @@
     "name": {
       "en": "Medieval Assault Rifle",
       "zh-cn": "AK-47突击步枪 - 中世纪",
-      "ru": "Medieval Assault Rifle"
+      "ru": "Средневековая штурмовая винтовка"
     },
     "category": "weapons"
   },
@@ -12944,8 +12944,8 @@
     "image_name": "alien.costume",
     "name": {
       "en": "Alien Costume",
-      "zh-cn": "Alien Costume",
-      "ru": "Alien Costume"
+      "zh-cn": "外星服饰",
+      "ru": "Костюм инопланетянина"
     },
     "category": "attire"
   },
@@ -12954,8 +12954,8 @@
     "image_name": "discord.zombie.plushie",
     "name": {
       "en": "Zombie Wumpus Plush",
-      "zh-cn": "Zombie Wumpus Plush",
-      "ru": "Zombie Wumpus Plush"
+      "zh-cn": "僵尸Wumpus玩偶",
+      "ru": "Зомби Вумпус плюшка"
     },
     "category": "items"
   },
@@ -12964,8 +12964,8 @@
     "image_name": "halloween.string.lights",
     "name": {
       "en": "Halloween String Lights",
-      "zh-cn": "Halloween String Lights",
-      "ru": "Halloween String Lights"
+      "zh-cn": "万圣节串灯",
+      "ru": "Хеллоуиновские ленточные огни"
     },
     "category": "items"
   },
@@ -12974,8 +12974,8 @@
     "image_name": "halloweenwreath",
     "name": {
       "en": "Halloween Wreath",
-      "zh-cn": "Halloween Wreath",
-      "ru": "Halloween Wreath"
+      "zh-cn": "万圣节装饰花圈",
+      "ru": "Хеллоуиновский венок"
     },
     "category": "items"
   },
@@ -12985,7 +12985,7 @@
     "name": {
       "en": "Skull Wall Lamp",
       "zh-cn": "Skull Wall Lamp",
-      "ru": "Skull Wall Lamp"
+      "ru": "Настенная лампа-череп"
     },
     "category": "items"
   },
@@ -12994,8 +12994,8 @@
     "image_name": "blueprintbook",
     "name": {
       "en": "Blueprint Book",
-      "zh-cn": "Blueprint Book",
-      "ru": "Blueprint Book"
+      "zh-cn": "岚图手册",
+      "ru": "Книга чертежей"
     },
     "category": "components"
   },
@@ -13004,8 +13004,8 @@
     "image_name": "blueprintfragment",
     "name": {
       "en": "Blueprint Fragment",
-      "zh-cn": "Blueprint Fragment",
-      "ru": "Blueprint Fragment"
+      "zh-cn": "蓝图碎片",
+      "ru": "Фрагмент чертежа"
     },
     "category": "components"
   },
@@ -13014,8 +13014,8 @@
     "image_name": "blueprintpage",
     "name": {
       "en": "Blueprint Page",
-      "zh-cn": "Blueprint Page",
-      "ru": "Blueprint Page"
+      "zh-cn": "蓝图页",
+      "ru": "Страница чертежа"
     },
     "category": "components"
   },
@@ -13024,8 +13024,8 @@
     "image_name": "clothing.mod.armorinsert_wool",
     "name": {
       "en": "Wool Armor Insert",
-      "zh-cn": "Wool Armor Insert",
-      "ru": "Wool Armor Insert"
+      "zh-cn": "羊毛护甲插片",
+      "ru": "Шерстяная вставка для брони"
     },
     "category": "items"
   },
@@ -13045,7 +13045,7 @@
     "name": {
       "en": "Rich Crocodile Pie",
       "zh-cn": "Rich Crocodile Pie",
-      "ru": "Rich Crocodile Pie"
+      "ru": "Богатый Пирог из крокодила"
     },
     "category": "food"
   },
@@ -13055,7 +13055,7 @@
     "name": {
       "en": "Shears",
       "zh-cn": "Shears",
-      "ru": "Shears"
+      "ru": "Ножницы"
     },
     "category": "tools"
   },
@@ -13065,8 +13065,58 @@
     "name": {
       "en": "Uzi",
       "zh-cn": "Uzi",
-      "ru": "Uzi"
+      "ru": "Узи"
     },
     "category": "weapons"
+  },
+  {
+    "id": -192352627,
+    "image_name": "door.double.hinged.metal.founders",
+    "name": {
+      "en": "Founders Sheet Metal Double Door",
+      "zh-cn": "创始者双扇金属门",
+      "ru": "Двойная металлическая дверь основателей"
+    },
+    "category": "construction"
+  },
+  {
+    "id": 814903778,
+    "image_name": "door.hinged.metal.founders",
+    "name": {
+      "en": "Founders Sheet Metal Door",
+      "zh-cn": "创始者金属门",
+      "ru": "Дверь основателей из листового металла"
+    },
+    "category": "construction"
+  },
+  {
+    "id": 890463581,
+    "image_name": "lock.code.cobalt",
+    "name": {
+      "en": "Cobalt Codelock",
+      "zh-cn": "Cobalt密码锁",
+      "ru": "Кодовый замок Cobalt"
+    },
+    "category": "construction"
+  },
+  {
+    "id": -73737680,
+    "image_name": "tattoochair",
+    "name": {
+      "en": "Tattoo Chair",
+      "zh-cn": "Tattoo Chair",
+      "ru": "Tattoo Chair"
+    },
+    "category": "items"
+  },
+  {
+    "id": 1561043322,
+    "image_name": "vest.metal.cobalt",
+    "name": {
+      "en": "Cobalt Metal Chest Plate",
+      "zh-cn": "Cobalt金属胸甲",
+      "ru": "Металлический нагрудник Cobalt"
+    },
+    "category": "attire"
   }
 ]
