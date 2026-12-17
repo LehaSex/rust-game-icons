@@ -13118,5 +13118,65 @@
       "ru": "Металлический нагрудник Cobalt"
     },
     "category": "attire"
+  },
+  {
+    "id": -319568761,
+    "image_name": "box.hazmat.large",
+    "name": {
+      "en": "Hazmat Large Wood Box",
+      "zh-cn": "Hazmat Large Wood Box",
+      "ru": "Hazmat Large Wood Box"
+    },
+    "category": "items"
+  },
+  {
+    "id": 890418251,
+    "image_name": "hat.nutcracker",
+    "name": {
+      "en": "Nutcracker Face Mask",
+      "zh-cn": "Nutcracker Face Mask",
+      "ru": "Nutcracker Face Mask"
+    },
+    "category": "attire"
+  },
+  {
+    "id": 518921775,
+    "image_name": "hazmat.door.hinged.metal",
+    "name": {
+      "en": "Hazmat Sheet Metal Door",
+      "zh-cn": "Hazmat Sheet Metal Door",
+      "ru": "Hazmat Sheet Metal Door"
+    },
+    "category": "construction"
+  },
+  {
+    "id": 474510804,
+    "image_name": "hazmat.pickaxe",
+    "name": {
+      "en": "Hazmat Pickaxe",
+      "zh-cn": "Hazmat Pickaxe",
+      "ru": "Hazmat Pickaxe"
+    },
+    "category": "tools"
+  },
+  {
+    "id": 740465448,
+    "image_name": "rock.sculptable",
+    "name": {
+      "en": "Sculptable Rock",
+      "zh-cn": "Sculptable Rock",
+      "ru": "Sculptable Rock"
+    },
+    "category": "tools"
+  },
+  {
+    "id": -1732699683,
+    "image_name": "rock.sculptable.ice",
+    "name": {
+      "en": "Sculptable Ice Rock",
+      "zh-cn": "Sculptable Ice Rock",
+      "ru": "Sculptable Ice Rock"
+    },
+    "category": "tools"
   }
 ]
