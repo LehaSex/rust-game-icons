@@ -5409,6 +5409,54 @@
       "recyclable": true,
       "scrap": null
     },
+    "box.hazmat.large": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 125,
+            "item": "wood"
+          },
+          {
+            "amount": 25,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 150,
+            "item": "wood"
+          },
+          {
+            "amount": 30,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 187,
+            "chance": 0.5,
+            "item": "wood"
+          },
+          {
+            "amount": 37,
+            "chance": 0.5,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 100,
+            "item": "wood"
+          },
+          {
+            "amount": 20,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "box.repair.bench": {
       "outputs": {
         "monument": [
@@ -19170,6 +19218,74 @@
       "recyclable": true,
       "scrap": null
     },
+    "hat.nutcracker": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 25,
+            "item": "leather"
+          },
+          {
+            "amount": 7,
+            "chance": 0.5,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 3,
+            "item": "sewingkit"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 30,
+            "item": "leather"
+          },
+          {
+            "amount": 9,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 3,
+            "chance": 0.6,
+            "item": "sewingkit"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 37,
+            "chance": 0.5,
+            "item": "leather"
+          },
+          {
+            "amount": 11,
+            "chance": 0.25,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 4,
+            "chance": 0.5,
+            "item": "sewingkit"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 20,
+            "item": "leather"
+          },
+          {
+            "amount": 6,
+            "item": "metal.refined"
+          },
+          {
+            "amount": 2,
+            "chance": 0.4,
+            "item": "sewingkit"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "hat.oxmask": {
       "outputs": {
         "monument": [
@@ -19555,6 +19671,37 @@
       "recyclable": true,
       "scrap": null
     },
+    "hazmat.door.hinged.metal": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 75,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 90,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 112,
+            "chance": 0.5,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 60,
+            "item": "metal.fragments"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
     "hazmat.krieg": {
       "outputs": {
         "monument": [
@@ -19620,6 +19767,54 @@
             "amount": 2,
             "chance": 0.8,
             "item": "metal.refined"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
+    "hazmat.pickaxe": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 50,
+            "item": "wood"
+          },
+          {
+            "amount": 62,
+            "chance": 0.5,
+            "item": "metal.fragments"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 60,
+            "item": "wood"
+          },
+          {
+            "amount": 75,
+            "item": "metal.fragments"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 75,
+            "item": "wood"
+          },
+          {
+            "amount": 93,
+            "chance": 0.75,
+            "item": "metal.fragments"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 40,
+            "item": "wood"
+          },
+          {
+            "amount": 50,
+            "item": "metal.fragments"
           }
         ]
       },
@@ -33051,6 +33246,68 @@
       }
     },
     "rock": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 5,
+            "item": "stones"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 6,
+            "item": "stones"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 7,
+            "chance": 0.5,
+            "item": "stones"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 4,
+            "item": "stones"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
+    "rock.sculptable": {
+      "outputs": {
+        "monument": [
+          {
+            "amount": 5,
+            "item": "stones"
+          }
+        ],
+        "monument_powered": [
+          {
+            "amount": 6,
+            "item": "stones"
+          }
+        ],
+        "power_plant": [
+          {
+            "amount": 7,
+            "chance": 0.5,
+            "item": "stones"
+          }
+        ],
+        "safe_zone": [
+          {
+            "amount": 4,
+            "item": "stones"
+          }
+        ]
+      },
+      "recyclable": true,
+      "scrap": null
+    },
+    "rock.sculptable.ice": {
       "outputs": {
         "monument": [
           {

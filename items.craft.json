@@ -4739,6 +4739,37 @@
     "stack_size": 1,
     "time": 15
   },
+  "box.hazmat.large": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": true,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 250,
+        "item": "wood"
+      },
+      {
+        "amount": 50,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": 10,
+    "research_workbench": null,
+    "researchable": true,
+    "scrap_from_recycle": 0,
+    "skin_of": "box.wooden.large",
+    "stack_size": 1,
+    "time": 15
+  },
   "box.repair.bench": {
     "additional_unlocks": [],
     "amount": 1,
@@ -16909,6 +16940,41 @@
     "stack_size": 1,
     "time": 15
   },
+  "hat.nutcracker": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": "workbench3",
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 3600,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 50,
+        "item": "leather"
+      },
+      {
+        "amount": 15,
+        "item": "metal.refined"
+      },
+      {
+        "amount": 6,
+        "item": "sewingkit"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "metal.facemask",
+    "stack_size": 1,
+    "time": 35
+  },
   "hat.oxmask": {
     "additional_unlocks": [],
     "amount": 1,
@@ -17163,6 +17229,33 @@
     "stack_size": 1,
     "time": 15
   },
+  "hazmat.door.hinged.metal": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": true,
+    "despawn": 2400,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 150,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": 10,
+    "research_workbench": null,
+    "researchable": true,
+    "scrap_from_recycle": 0,
+    "skin_of": "door.hinged.metal",
+    "stack_size": 1,
+    "time": 15
+  },
   "hazmat.krieg": {
     "additional_unlocks": [],
     "amount": 1,
@@ -17197,6 +17290,37 @@
     "skin_of": "hazmatsuit",
     "stack_size": 1,
     "time": 20.0
+  },
+  "hazmat.pickaxe": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": "workbench1",
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 1200,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 100,
+        "item": "wood"
+      },
+      {
+        "amount": 125,
+        "item": "metal.fragments"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "pickaxe",
+    "stack_size": 1,
+    "time": 15
   },
   "hazmat.plague": {
     "additional_unlocks": [],
@@ -28090,6 +28214,60 @@
     "stack_size": 1,
     "time": 5.0
   },
+  "rock.sculptable": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 10,
+        "item": "stones"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "rock",
+    "stack_size": 1,
+    "time": 5.0
+  },
+  "rock.sculptable.ice": {
+    "additional_unlocks": [],
+    "amount": 1,
+    "craft_workbench": null,
+    "craftable": false,
+    "default_blueprint": false,
+    "despawn": 300,
+    "force_time": false,
+    "ingredients": [
+      {
+        "amount": 10,
+        "item": "stones"
+      }
+    ],
+    "needs_steam_item": false,
+    "rarity": "None",
+    "require_unlocked_item": null,
+    "research_blueprints": [],
+    "research_blueprints_techtree": [],
+    "research_scrap": null,
+    "research_workbench": null,
+    "researchable": false,
+    "scrap_from_recycle": 0,
+    "skin_of": "rock",
+    "stack_size": 1,
+    "time": 5.0
+  },
   "rocket.launcher": {
     "additional_unlocks": [],
     "amount": 1,
@@ -33708,7 +33886,7 @@
     "researchable": false,
     "scrap_from_recycle": 0,
     "skin_of": null,
-    "stack_size": 5,
+    "stack_size": 6,
     "time": 0
   },
   "stone.pickaxe": {
@@ -36827,8 +37005,8 @@
     "additional_unlocks": [],
     "amount": 3,
     "craft_workbench": "workbench2",
-    "craftable": false,
-    "default_blueprint": false,
+    "craftable": true,
+    "default_blueprint": true,
     "despawn": 300,
     "force_time": false,
     "ingredients": [
@@ -37304,8 +37482,8 @@
     "additional_unlocks": [],
     "amount": 1,
     "craft_workbench": "workbench1",
-    "craftable": false,
-    "default_blueprint": false,
+    "craftable": true,
+    "default_blueprint": true,
     "despawn": 300,
     "force_time": false,
     "ingredients": [
@@ -39965,8 +40143,8 @@
     "additional_unlocks": [],
     "amount": 1,
     "craft_workbench": "workbench1",
-    "craftable": false,
-    "default_blueprint": false,
+    "craftable": true,
+    "default_blueprint": true,
     "despawn": 300,
     "force_time": false,
     "ingredients": [
@@ -40363,8 +40541,8 @@
     "additional_unlocks": [],
     "amount": 1,
     "craft_workbench": null,
-    "craftable": false,
-    "default_blueprint": false,
+    "craftable": true,
+    "default_blueprint": true,
     "despawn": 300,
     "force_time": false,
     "ingredients": [
